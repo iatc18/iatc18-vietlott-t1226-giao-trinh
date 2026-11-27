@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Giáo trình AI Vietlott 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: giáo trình chính thức, rõ ràng, nghiêm túc mà thân thiện
+   IDEA: tập giáo trình in A4 – mỗi trang là một tờ giấy, lật như slide
+   PICTURE: trang bìa navy với dải 4 màu; các trang trắng như giấy in
+   COLOUR and TYPE: navy #0B1F3A, cam #FF6B1A, cyan #00C2FF, xanh lá #00D68F; Be Vietnam Pro
+   LAYOUT: thanh điều hướng 4 tab, các trang xếp dọc, chế độ trình chiếu từng trang */
+:root{color-scheme:light dark;--bg:light-dark(#e9edf2,#0d1117);--paper:light-dark(#ffffff,#161c24);--ink:light-dark(#14202e,#e6ebf1);--mute:light-dark(#5b6878,#9aa7b6);--navy:#0B1F3A;--org:#FF6B1A;--cy:#00C2FF;--gr:#00D68F;--line:light-dark(#d8dee6,#2a3340);--soft:light-dark(#f4f6f9,#1d2530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(3vw,14px)}
+header .brand{font-weight:700;font-size:15px;line-height:1.25;margin-right:auto}
+header .brand small{display:block;font-weight:400;opacity:.75;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+nav a.on{background:var(--org)}
+nav a:not(.on):hover{background:rgba(255,255,255,.12)}
+.act{display:flex;gap:6px}
+.act button{font:inherit;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.act button.pri{background:#fff;color:var(--navy);border-color:#fff}
+main{padding:24px max(3vw,12px) 60px}
+.tab{display:none}.tab.on{display:block}
+/* Trang = 1 to A4 ngang (297 x 210 mm). Man hinh rong >= 1000px va ban in: dung dung kho A4 ngang, co chu tu co gian (--fs) de vua 1 trang */
+.page{background:var(--paper);margin:0 auto 22px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;display:flex;flex-direction:column;padding:26px 22px 14px}
+.pk{font-size:13px;color:var(--org);font-weight:700;margin-bottom:4px}
+.page h2{font-size:26px;line-height:1.15;margin:0 0 14px;color:light-dark(#0A6FB8,#5cc8ff);text-wrap:balance}
+.pb{flex:1;font-size:16px;line-height:1.5}
+.pb p{margin:0 0 .6em}
+.pb table{width:100%;border-collapse:collapse;margin:.3em 0 .8em;font-size:.94em}
+.pb th{background:var(--navy);color:#fff;text-align:left;padding:.4em .6em;font-weight:600}
+.pb td .nw{white-space:nowrap}
+.pb td{border-bottom:1px solid var(--line);padding:.4em .6em;vertical-align:top}
+.pb tr:nth-child(even) td{background:var(--soft)}
+.pb blockquote{margin:.5em 0 .8em;padding:.6em 1em;border-left:4px solid var(--cy);background:var(--soft);border-radius:0 6px 6px 0}
+.pb blockquote p{margin:.2em 0}
+.pb pre{position:relative;background:#0f2238;color:#eaf2fb;padding:.8em 1em;border-radius:8px;white-space:pre-wrap;font:.88em/1.5 "Be Vietnam Pro",system-ui,sans-serif;margin:.4em 0 .8em;overflow-wrap:anywhere}
+.pb pre button{position:absolute;top:6px;right:6px;font:600 13px "Be Vietnam Pro",sans-serif;background:var(--org);color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+.pb ol.big{font-size:1.2em;line-height:1.45;padding-left:1.4em}.pb ol.big li{margin-bottom:.7em}
+.pb ul,.pb ol{padding-left:1.4em;margin:.2em 0 .6em}.pb li{margin-bottom:.25em}
+.pb pre code{font:inherit;background:none;padding:0;color:inherit}
+.pb code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.pb a{color:light-dark(#0062a8,var(--cy));overflow-wrap:anywhere}
+.goal{background:light-dark(#fff3ec,#2a1d15);border-left:4px solid var(--org);padding:.5em .9em;margin-bottom:.8em;border-radius:0 6px 6px 0;font-size:.95em}
+.goal p{margin:.1em 0}
+.lv{display:inline-block;font-weight:700;font-size:.85em;padding:.2em .8em;border-radius:20px;margin-bottom:.6em;color:#fff}
+.lv0{background:#11a36b}.lv1{background:#0a7fc2}.lv2{background:#7a3fd1}
+.note{font-size:.88em;color:var(--mute)}
+.pf{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:10px;padding-top:6px;font-size:12px;color:var(--mute)}
+.cover{background:var(--navy);color:#fff;justify-content:center}
+.cover h1{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:10px 0 14px;text-wrap:balance}
+.ck{font-weight:700;letter-spacing:.02em;color:var(--org)}
+.cs{font-size:20px;opacity:.9;max-width:36em;margin:0}
+.cl{margin:20px 0 0;padding-left:20px;font-size:17px;opacity:.92}.cl li{margin-bottom:6px}
+.cfoot{margin-top:auto;padding-top:24px;font-size:14px;opacity:.75}
+.band4{display:flex;height:10px;margin:0 0 30px;border-radius:5px;overflow:hidden;width:360px;max-width:100%}
+.band4 i{flex:1}.band4 i:nth-child(1){background:#2a4a7a}.band4 i:nth-child(2){background:var(--cy)}.band4 i:nth-child(3){background:var(--gr)}.band4 i:nth-child(4){background:var(--org)}
+/* Kho A4 ngang co dinh: man hinh rong, ban in, che do trinh chieu, khung do */
+@media screen and (min-width:1000px){.page{width:297mm;height:210mm;max-width:none;padding:12mm 16mm 7mm;overflow:hidden}.pb{font-size:calc(19px * var(--fs,1));overflow:hidden}.page h2{font-size:32px}.cover{padding:18mm 22mm}}
+.fixed .page,#stage .page,#measure .page{width:297mm!important;height:210mm!important;max-width:none!important;padding:12mm 16mm 7mm!important;overflow:hidden;margin:0!important}
+.fixed .pb,#stage .pb,#measure .pb{font-size:calc(19px * var(--fs,1))!important;overflow:hidden}
+.fixed .page h2,#stage .page h2,#measure .page h2{font-size:32px}
+#stage .cover,#measure .cover{padding:18mm 22mm!important}
+#measure{position:absolute;left:-10000px;top:0;visibility:hidden}
+.pf{position:relative;padding-top:12px!important}
+.band4.fb{position:absolute;left:0;right:0;top:-1px;height:5px;width:auto;max-width:none;margin:0;border-radius:0}
+.btn{display:inline-block;background:var(--org);color:#fff!important;font-weight:700;text-decoration:none;padding:.35em .9em;border-radius:8px;font-size:.9em}
+.btn.off{background:#9aa7b6}
+.fbtn{margin:.2em 0 .6em}.fbtn .note{font-size:.75em}
+.relax{background:light-dark(#e9f8ff,#0f2238)}
+.relaxin{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 4%}
+.page.relax h2{font-size:72px!important;color:var(--org)!important;margin:6px 0 18px}
+.relax .rk{font-weight:700;color:#0A6FB8}
+.relax .rl{font-size:24px;line-height:1.5;padding-left:1.2em;margin:0}.relax .rl li{margin-bottom:10px}
+.relax .rn{margin-top:18px;font-size:20px;font-weight:600;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#FFF4E0;color:#0B1F3A;border:3px solid #FF6B1A;box-shadow:0 8px 28px rgba(0,0,0,.45);padding:14px 20px;border-radius:10px;font-size:16px;font-weight:600;display:none;z-index:60;max-width:90vw}
+#play{position:fixed;inset:0;background:#05101f;z-index:50;display:none;align-items:center;justify-content:center}
+#play.on{display:flex}
+#stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage .page{transform-origin:center center;box-shadow:none;flex:none;border-radius:0}
+.pc{position:fixed;bottom:14px;right:16px;display:flex;gap:8px;z-index:51;align-items:center;color:#cfd8e3;font-size:14px}
+.pc button{font:600 15px "Be Vietnam Pro",sans-serif;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+@media screen and (max-width:999px){.page{max-width:900px}.pb table{font-size:14px}}
+@media screen and (max-width:600px){.page{padding:22px 16px 14px}.pb table{font-size:13px}.pb th,.pb td{padding:5px}.act button{padding:8px 10px}.cover{padding:36px 20px}}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ html,body{background:#fff!important}header,#toast,#play,#measure{display:none!important}
+ main{padding:0!important}.tab:not(.on){display:none!important}
+ .page{width:297mm!important;height:210mm!important;max-width:none!important;margin:0!important;box-shadow:none!important;border-radius:0!important;padding:12mm 16mm 7mm!important;overflow:hidden!important;break-after:page;page-break-after:always;color:#14202e;background:#fff}
+ .pb{font-size:calc(19px * var(--fs,1))!important;overflow:hidden!important}.page h2{font-size:32px!important;color:#0A6FB8!important}
+ .cover{background:#0B1F3A!important;color:#fff!important;padding:18mm 22mm!important}
+ .page,.cover,.relax,.btn,.pb th,.lv,.pb pre,.band4 i,.goal,.pb tr:nth-child(even) td,.pb blockquote{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pb pre{background:#f2f5f9!important;color:#0B1F3A!important;border-left:4px solid #FF6B1A}
+ .pb pre button{display:none}.pb tr{break-inside:avoid}
+ .page.relax{background:#e9f8ff!important}.page.relax h2{font-size:72px!important;color:#FF6B1A!important}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">Giáo trình Khóa đào tạo AI Vietlott 2026<small>Lớp Các khối nghiệp vụ · Hà Nội, 02–03/12/2026</small></div>
+ <nav><a href="#tong-quan" data-i="0">Tổng quan</a><a href="#buoi-1" data-i="1">Buổi 1</a><a href="#buoi-2" data-i="2">Buổi 2</a><a href="#buoi-3" data-i="3">Buổi 3</a></nav>
+ <div class="act"><button id="bPlay" class="pri" type="button">Trình chiếu</button><button id="bPrint" type="button">In / Lưu PDF</button></div>
+</header>
+<main><div class="tab" id="tab-0" data-name="tong-quan"><section class="page cover"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="ck">KHÓA ĐÀO TẠO AI VIETLOTT 2026</div><h1>Lớp Các khối nghiệp vụ</h1><p class="cs">Ứng dụng AI vào công việc hằng ngày: soạn thảo, phân tích dữ liệu, trợ lý AI, báo cáo, thuyết trình</p><ul class="cl"><li>3 buổi · 12 tiết · 12 bài thực hành</li><li>Học viên: các phòng, ban, chi nhánh (trừ khối Tài chính, Kế toán và Trả thưởng)</li><li>Công cụ chính: Google Gemini · Nâng cao: Claude</li></ul><div class="cfoot">Hà Nội, 02–03/12/2026 · Giảng viên: Thầy Nguyễn Thăng Long</div></section><section class="page "><div class="pk">Tổng quan</div><h2>Mục tiêu khóa học</h2><div class="pb"><p><strong>Sau khóa học, mỗi học viên làm ra được bộ sản phẩm dùng ngay cho công việc:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sản phẩm</th>
+<th>Bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Master Prompt của phòng ban</td>
+<td>1.3, 1.4</td>
+</tr>
+<tr>
+<td>Văn bản hành chính soạn theo văn bản mẫu của đơn vị</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>Bảng phân tích doanh số có cảnh báo</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>Trợ lý AI bảo mật của phòng ban</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>Bảng rà soát dự thảo hợp đồng</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>Báo cáo tổng hợp, infographic, bộ slide</td>
+<td>3.1 – 3.3</td>
+</tr>
+<tr>
+<td>App Kế hoạch áp dụng AI 30 ngày</td>
+<td>1.4, 3.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kết quả cấp lớp:</strong> thư viện Master Prompt và trợ lý AI theo nhóm nghiệp vụ; tối thiểu 80% học viên đạt khóa; báo cáo tổng hợp kết quả gửi Vietlott.</p>
+<p><strong>Đội ngũ:</strong> Giảng viên Thầy Nguyễn Thăng Long · Trợ giảng chị Hương · Đội kiểm thử bài tập: Thầy Thành Nhân, Cô Đỗ Trân, Cô Huỳnh Châu.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Lịch học</h2><div class="pb"><table><thead><tr><th>Buổi</th><th>Chủ đề</th><th>Tiết học</th></tr></thead><tbody><tr><td><b>Buổi 1</b><br>Chiều thứ Tư 02/12/2026</td><td>Cách dùng AI hiệu quả 2026 và Prompt Engineering</td><td><span class="nw">Tiết 1: 13:30 – 14:15 · Bài 1.1</span><br><span class="nw">Tiết 2: 14:20 – 15:05 · Bài 1.2</span><br><span class="nw">Tiết 3: 15:10 – 15:55 · Bài 1.3</span><br><span class="nw">Tiết 4: 16:00 – 16:45 · Bài 1.4</span></td></tr><tr><td><b>Buổi 2</b><br>Sáng thứ Năm 03/12/2026</td><td>Soạn thảo văn bản, phân tích dữ liệu, trợ lý AI và rà soát hợp đồng</td><td><span class="nw">Tiết 1: 08:30 – 09:15 · Bài 2.1</span><br><span class="nw">Tiết 2: 09:20 – 10:05 · Bài 2.2</span><br><span class="nw">Tiết 3: 10:10 – 10:55 · Bài 2.3</span><br><span class="nw">Tiết 4: 11:00 – 11:45 · Bài 2.4</span></td></tr><tr><td><b>Buổi 3</b><br>Chiều thứ Năm 03/12/2026</td><td>Báo cáo tổng hợp, minh họa, thuyết trình và app kế hoạch 30 ngày</td><td><span class="nw">Tiết 1: 13:30 – 14:15 · Bài 3.1</span><br><span class="nw">Tiết 2: 14:20 – 15:05 · Bài 3.2</span><br><span class="nw">Tiết 3: 15:10 – 15:55 · Bài 3.3</span><br><span class="nw">Tiết 4: 16:00 – 16:45 · Bài 3.4</span></td></tr></tbody></table><p>Mỗi tiết 45 phút, nghỉ 5 phút sau mỗi tiết. Cuối mỗi tiết làm 1 bài tập trên Google Form; ai làm xong trước được nghỉ trước. Ban tổ chức chuẩn bị mỗi buổi 3,5 giờ để dự phòng ổn định chỗ ngồi, kết nối mạng, cài đặt máy.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Mục lục 12 bài thực hành</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Buổi – Tiết</th>
+<th>Chủ đề</th>
+<th>🟢 Check-in</th>
+<th>🔵 Standard (Gemini)</th>
+<th>🟣 Pro Max (Claude)</th>
+<th>Sản phẩm nộp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#bai-1-1">1.1</a> 📷</td>
+<td>Buổi 1 – Tiết 1</td>
+<td>Bản đồ công cụ AI 2026, thiết lập tài khoản</td>
+<td>Chọn công cụ cho từng việc</td>
+<td>Thiết lập Gemini Pro, bảng việc – công cụ</td>
+<td>Tạo Project phòng ban</td>
+<td>Ảnh chụp màn hình</td>
+</tr>
+<tr>
+<td><a href="#bai-1-2">1.2</a></td>
+<td>Buổi 1 – Tiết 2</td>
+<td>Công thức Prompt 4 thành phần</td>
+<td>Nhận diện, viết prompt 4 thành phần</td>
+<td>So sánh prompt ngắn và prompt 4 thành phần</td>
+<td>Claude chấm và tối ưu prompt</td>
+<td>Link chat</td>
+</tr>
+<tr>
+<td><a href="#bai-1-3">1.3</a></td>
+<td>Buổi 1 – Tiết 3</td>
+<td>Master Prompt của phòng ban</td>
+<td>Điền khung Master Prompt</td>
+<td>Gemini "phỏng vấn ngược" ra Master Prompt</td>
+<td>Master Prompt trong Project</td>
+<td>Link Google Docs</td>
+</tr>
+<tr>
+<td><a href="#bai-1-4">1.4</a></td>
+<td>Buổi 1 – Tiết 4</td>
+<td>Kiểm thử, chống "AI bịa" + Thử thách Lovable</td>
+<td>Nhận diện lỗi AI; App Kế hoạch 30 ngày bằng Lovable</td>
+<td>Master Prompt v2</td>
+<td>Đóng gói thành Claude Skill</td>
+<td>Link Docs, link app</td>
+</tr>
+<tr>
+<td><a href="#bai-2-1">2.1</a> 📷</td>
+<td>Buổi 2 – Tiết 1</td>
+<td>Soạn văn bản hành chính theo văn bản mẫu (5 bước)</td>
+<td>Quy trình 5 bước</td>
+<td>Gemini học văn bản mẫu, soạn văn bản mới</td>
+<td>Skill soạn văn bản, xuất Word</td>
+<td>Ảnh + link Docs</td>
+</tr>
+<tr>
+<td><a href="#bai-2-2">2.2</a></td>
+<td>Buổi 2 – Tiết 2</td>
+<td>Phân tích doanh số điểm bán trong Google Sheets</td>
+<td>Đọc số liệu, chọn biểu đồ</td>
+<td>Gemini trong Sheets: xếp hạng, cảnh báo</td>
+<td>Dashboard Artifact</td>
+<td>Link Sheets / Artifact</td>
+</tr>
+</tbody>
+</table></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Mục lục 12 bài thực hành (tiếp theo)</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Buổi – Tiết</th>
+<th>Chủ đề</th>
+<th>🟢 Check-in</th>
+<th>🔵 Standard (Gemini)</th>
+<th>🟣 Pro Max (Claude)</th>
+<th>Sản phẩm nộp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#bai-2-3">2.3</a></td>
+<td>Buổi 2 – Tiết 3</td>
+<td>Trợ lý AI bảo mật cho phòng ban</td>
+<td>Quy tắc bảo mật</td>
+<td>Tạo Gem trợ lý</td>
+<td>Skill trợ lý hoàn chỉnh</td>
+<td>Link Gem</td>
+</tr>
+<tr>
+<td><a href="#bai-2-4">2.4</a></td>
+<td>Buổi 2 – Tiết 4</td>
+<td>Rà soát dự thảo hợp đồng với HSMT, HSDT</td>
+<td>Nhận diện rủi ro</td>
+<td>Gemini Notebook: bảng sai lệch</td>
+<td>Skill rà soát, báo cáo Artifact</td>
+<td>Link Docs / Artifact</td>
+</tr>
+<tr>
+<td><a href="#bai-3-1">3.1</a> 📷</td>
+<td>Buổi 3 – Tiết 1</td>
+<td>Báo cáo tổng hợp từ nhiều nguồn</td>
+<td>Các bước tổng hợp</td>
+<td>Gemini Notebook tổng hợp 5 báo cáo</td>
+<td>Báo cáo Artifact</td>
+<td>Ảnh + link Docs</td>
+</tr>
+<tr>
+<td><a href="#bai-3-2">3.2</a></td>
+<td>Buổi 3 – Tiết 2</td>
+<td>Minh họa số liệu: biểu đồ, infographic</td>
+<td>Chọn cách minh họa</td>
+<td>Infographic bằng Gemini Canvas</td>
+<td>Claude Code tạo bộ biểu đồ và infographic</td>
+<td>Link</td>
+</tr>
+<tr>
+<td><a href="#bai-3-3">3.3</a></td>
+<td>Buổi 3 – Tiết 3</td>
+<td>Slide thuyết trình</td>
+<td>Dàn ý slide</td>
+<td>Canvas → Google Slides</td>
+<td>Logo chiến dịch + landing page</td>
+<td>Link Slides / web</td>
+</tr>
+<tr>
+<td><a href="#bai-3-4">3.4</a></td>
+<td>Buổi 3 – Tiết 4</td>
+<td>App Kế hoạch áp dụng AI 30 ngày – so sánh 3 công cụ</td>
+<td>Kế hoạch 30 ngày; App Lovable phiên bản 2</td>
+<td>App bằng Gemini Canvas</td>
+<td>App bằng Claude</td>
+<td>Link app + so sánh</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Điều kiện đạt khóa:</strong> tối thiểu 10/12 bài đạt từ 70/100 điểm.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Chuẩn bị trước khóa học</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Yêu cầu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thiết bị</strong></td>
+<td>Laptop (kèm sạc). Điện thoại, máy tính bảng không làm được các bài xử lý tệp, bảng tính, slide</td>
+</tr>
+<tr>
+<td><strong>Tài khoản Google</strong></td>
+<td>Gmail cá nhân đã khai trong Form khảo sát, nâng cấp <strong>Google AI Pro</strong> (gói Plus dùng tạm, không đủ cho một số bài)</td>
+</tr>
+<tr>
+<td><strong>Tài khoản khác</strong></td>
+<td>ChatGPT, Claude bản miễn phí; <strong>Claude Pro</strong> cho cấp Pro Max; Lovable (đăng nhập bằng Gmail)</td>
+</tr>
+<tr>
+<td><strong>Ứng dụng điện thoại</strong></td>
+<td>Cài app Gemini, đăng nhập cùng Gmail</td>
+</tr>
+<tr>
+<td><strong>Mạng</strong></td>
+<td>Tối thiểu 48 Mbps/máy (đo tại fast.com); dự phòng phát WiFi từ điện thoại</td>
+</tr>
+<tr>
+<td><strong>Tài liệu mẫu</strong></td>
+<td>Thư mục học liệu mẫu Công ty ABCD (giả lập) – link ở trang Học liệu</td>
+</tr>
+</tbody>
+</table>
+<p>Học viên chưa điền Form khảo sát: <a href="https://forms.gle/rgpJ6gtYr8pVAMoKA">https://forms.gle/rgpJ6gtYr8pVAMoKA</a></p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Cách học và nộp bài: 3 cấp độ</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Cấp</th>
+<th>Điều kiện</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Check-in</strong></td>
+<td>Điện thoại, tài khoản miễn phí</td>
+<td>4 câu trắc nghiệm + 1 câu tự luận ngắn</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>Laptop + Google AI Pro</td>
+<td>Bài thực hành chuẩn, nộp link sản phẩm</td>
+</tr>
+<tr>
+<td><strong>Pro Max</strong></td>
+<td>Laptop + Claude Pro</td>
+<td>Sản phẩm nâng cao: Skill, Artifact, app, web</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mỗi bài là 1 Google Form</strong> gồm 4 phần: Định danh (Tên + Họ, 4 số đuôi điện thoại, nhóm nghiệp vụ) → Check-in → Standard → Pro Max. Cuối mỗi phần có câu <strong>"Bạn nộp bài hay làm tiếp?"</strong>. Phần mô tả của mỗi câu hỏi có sẵn hướng dẫn và <strong>prompt mẫu để copy</strong> – không cần mở lại giáo trình khi làm bài.</p>
+<p><strong>Giảng viên làm mẫu 3 lượt</strong> mỗi bài: lượt 1 giảng giải và làm phần Check-in; lượt 2 bằng Gemini Pro; lượt 3 bằng Claude Pro.</p>
+<p><strong>Hạn nộp:</strong> trong buổi học (thời hạn cụ thể Giảng viên thông báo tại lớp).</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Quy chuẩn ảnh chụp màn hình (Bài 1.1, 2.1, 3.1)</h2><div class="pb"><p>Ảnh nộp bài được chấm bằng AI, vì vậy cần <strong>rõ chữ, đúng nội dung</strong>:</p>
+<ol>
+<li>Gõ dòng <strong>MÃ NỘP BÀI: T1226-B[số bài]-[4 số đuôi điện thoại]</strong> vào khung chat hoặc văn bản trước khi chụp. Ví dụ: T1226-B11-5678.</li>
+<li>Phóng to màn hình 125–150% (Ctrl và dấu +).</li>
+<li>Laptop Windows: bấm <strong>Windows + PrtSc</strong> (ảnh tự lưu ở Pictures › Screenshots). Mac: <strong>Cmd + Shift + 3</strong>.</li>
+<li>Nếu buộc chụp bằng điện thoại: chụp <strong>thẳng góc</strong>, màn hình <strong>lấp đầy khung hình</strong>, không dính bàn phím, không lóa đèn.</li>
+<li>Nộp <strong>1 ảnh</strong> JPG/PNG, tối đa 10 MB. Câu tải ảnh yêu cầu đăng nhập Google.</li>
+<li>Trong ảnh phải thấy: <strong>mã nộp bài</strong>, <strong>nhãn gói tài khoản</strong> (Pro) hoặc tên công cụ, <strong>kết quả</strong> theo đề.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Đánh giá và chấm điểm</h2><div class="pb"><p><strong>Đạt bài:</strong> từ 70/100. <strong>Xếp loại:</strong> Xuất sắc ≥ 90 · Giỏi 80–89 · Đạt 70–79 · Chưa đạt &lt; 70.
+<strong>Cấp năng lực của bài</strong> = cấp cao nhất học viên đạt từ 70 điểm (Check-in / Standard / Pro Max). Phiếu điểm ghi rõ cấp.
+<strong>Đạt khóa:</strong> tối thiểu <strong>10/12 bài</strong> đạt (≥ 80%), ở bất kỳ cấp nào. Cấp năng lực cuối khóa = cấp mà học viên đạt ở nhiều bài nhất.</p>
+<p><strong>B1. CHECK-IN (100):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 câu trắc nghiệm (Form tự chấm)</td>
+<td>4 × 15 = 60</td>
+</tr>
+<tr>
+<td>Tự luận – đúng yêu cầu</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Tự luận – cụ thể với công việc thật của phòng ban</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Tự luận – rõ ràng, ngắn gọn</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Đánh giá và chấm điểm (tiếp theo)</h2><div class="pb"><p><strong>B2. STANDARD (100):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đúng yêu cầu đề bài</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Chất lượng, độ chính xác của kết quả</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Prompt và quy trình (có bước tự kiểm tra)</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Áp dụng vào việc thật của phòng ban</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Nộp đúng định dạng (link mở được / ảnh đọc được, có mã nộp bài)</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B3. PRO MAX (100):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đúng yêu cầu đề bài</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Chất lượng, mức độ ấn tượng của sản phẩm</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Kỹ thuật (Skill / Artifact / app chạy được, tái sử dụng được)</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Giá trị cho phòng ban và cả lớp (chia sẻ dùng chung được)</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Nộp đúng định dạng</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sau khóa học</strong>, Ban tổ chức gửi Vietlott: báo cáo tổng hợp kết quả lớp, bảng tổng hợp chi tiết từng học viên, phiếu điểm cá nhân cuối khóa kèm đánh giá, nhận xét.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Tổng quan</div><h2>Học liệu và bảo mật</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Học liệu</th>
+<th>Nơi tải</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tài liệu mẫu Công ty ABCD (văn bản mẫu, dữ liệu doanh số, bộ hồ sơ hợp đồng, báo cáo chi nhánh)</td>
+<td><a href="https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2">Thư mục học liệu mẫu ABCD</a></td>
+</tr>
+<tr>
+<td>Bộ Prompt mẫu (22 prompt, đủ 12 bài)</td>
+<td><a href="https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2">Thư mục học liệu mẫu ABCD</a></td>
+</tr>
+<tr>
+<td>Bộ 4 Skill mẫu cho Claude</td>
+<td><a href="https://drive.google.com/drive/folders/1YsFqUb1aIa9jPq2t9Y0DpmAf0St8tm6a">Thư mục Skill mẫu</a></td>
+</tr>
+<tr>
+<td>Video lý thuyết ngắn; Artifact và app kết quả mẫu</td>
+<td>Cập nhật trước khóa học</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Công ty ABCD và mọi số liệu trong học liệu là giả lập.</strong> Khóa học không dùng dữ liệu thật của Vietlott.</p>
+<p><strong>5 quy tắc bảo mật:</strong> (1) chỉ thực hành trên tài liệu mẫu ABCD; (2) không đưa thông tin cá nhân người chơi, người trúng thưởng vào AI; (3) không đưa mật khẩu, tài liệu mật; (4) khi áp dụng thật, ẩn danh dữ liệu và tuân thủ quy định của đơn vị; (5) kiểm tra lại mọi số liệu AI tạo ra.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section></div><div class="tab" id="tab-1" data-name="buoi-1"><section class="page cover"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="ck">KHÓA ĐÀO TẠO AI VIETLOTT 2026</div><h1>Buổi 1</h1><p class="cs">Cách dùng AI hiệu quả 2026 và Prompt Engineering</p><ul class="cl"><li>Chiều thứ Tư 02/12/2026</li><li>Tiết 1 (13:30 – 14:15): Bài 1.1 – Bản đồ công cụ AI 2026 và thiết lập tài khoản</li><li>Tiết 2 (14:20 – 15:05): Bài 1.2 – Công thức prompt 4 thành phần</li><li>Tiết 3 (15:10 – 15:55): Bài 1.3 – Master prompt của phòng ban</li><li>Tiết 4 (16:00 – 16:45): Bài 1.4 – Kiểm thử master prompt và chống &quot;AI bịa&quot;</li></ul><div class="cfoot">Hà Nội, 02–03/12/2026 · Giảng viên: Thầy Nguyễn Thăng Long</div></section><section class="page "><div class="pk">Buổi 1</div><h2>Mục tiêu buổi học</h2><div class="pb"><ol class="big"><li>Chọn đúng công cụ AI cho từng loại việc của phòng ban.</li><li>Viết prompt theo công thức 4 thành phần: Bối cảnh – Đóng vai – Yêu cầu – Kết quả.</li><li>Mỗi học viên có 1 Master Prompt cho công việc của mình và biết kiểm soát lỗi AI.</li><li>Tạo app đầu tiên bằng lời mô tả (Thử thách Lovable).</li></ol><p><strong>Học liệu buổi 1:</strong> <a href="https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2">Thư mục học liệu mẫu ABCD</a> · Bộ prompt mẫu và Skill mẫu có trong thư mục học liệu.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-1-1"><div class="pk">Buổi 1 · Tiết 1 · 13:30 – 14:15 · Bài 1.1</div><h2>AI tạo sinh làm được gì cho công việc văn phòng?</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Chọn đúng công cụ AI cho từng loại việc; tài khoản sẵn sàng cho cả khóa.</p></div><p>AI tạo sinh là công cụ hiểu và tạo ra <strong>chữ, bảng, hình ảnh, mã lập trình</strong> từ yêu cầu bằng tiếng Việt thông thường. Với khối nghiệp vụ, AI hỗ trợ tốt 6 nhóm việc:</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm việc</th>
+<th>Ví dụ tại phòng ban</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viết</td>
+<td>Thông báo, công văn, email, biên bản</td>
+</tr>
+<tr>
+<td>Tóm tắt</td>
+<td>Tóm tắt báo cáo, quy chế, cuộc họp</td>
+</tr>
+<tr>
+<td>Phân tích dữ liệu</td>
+<td>Doanh số điểm bán, xếp hạng, cảnh báo</td>
+</tr>
+<tr>
+<td>Tra cứu tài liệu nội bộ</td>
+<td>Hỏi đáp trên bộ quy chế, có dẫn nguồn</td>
+</tr>
+<tr>
+<td>Trình bày</td>
+<td>Biểu đồ, infographic, slide</td>
+</tr>
+<tr>
+<td>Tự động hóa</td>
+<td>Trợ lý AI riêng, app nhỏ, biểu mẫu</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nguyên tắc vàng:</strong> AI là trợ lý làm nhanh bản nháp; <strong>người ký, người gửi vẫn là người chịu trách nhiệm</strong>.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 1 · 13:30 – 14:15 · Bài 1.1</div><h2>Bản đồ công cụ AI dùng trong khóa học</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Dùng tốt nhất cho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gemini</strong> (web, app điện thoại)</td>
+<td>Hỏi đáp, viết, đọc tệp đính kèm</td>
+</tr>
+<tr>
+<td><strong>Gemini trong Docs, Sheets</strong></td>
+<td>Viết và phân tích ngay trong văn bản, bảng tính</td>
+</tr>
+<tr>
+<td><strong>Gemini Notebook</strong></td>
+<td>Hỏi đáp trên bộ tài liệu, trả lời có trích dẫn nguồn</td>
+</tr>
+<tr>
+<td><strong>Gem</strong></td>
+<td>Trợ lý AI riêng có hướng dẫn và tài liệu cố định</td>
+</tr>
+<tr>
+<td><strong>Canvas</strong> (trong Gemini)</td>
+<td>Infographic, trang web, slide, app nhỏ</td>
+</tr>
+<tr>
+<td><strong>Claude</strong></td>
+<td>Việc nâng cao: Project, Skill, Artifact, Claude Code</td>
+</tr>
+<tr>
+<td><strong>ChatGPT</strong></td>
+<td>Hỏi đáp nhanh (bản miễn phí)</td>
+</tr>
+<tr>
+<td><strong>Lovable</strong></td>
+<td>Tạo app bằng lời mô tả</td>
+</tr>
+</tbody>
+</table>
+<p>Khóa học dùng <strong>Google Gemini làm công cụ chính</strong>. Claude dùng cho cấp Pro Max.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 1 · 13:30 – 14:15 · Bài 1.1</div><h2>3 cấp độ học tập: Check-in – Standard – Pro Max</h2><div class="pb"><p>Mỗi bài tập có 3 phần nối tiếp. Anh Chị làm đến cấp phù hợp với thiết bị và tài khoản của mình, rồi chọn <strong>Nộp bài</strong> hoặc <strong>Làm tiếp</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Cấp</th>
+<th>Điều kiện</th>
+<th>Làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Check-in</strong></td>
+<td>Điện thoại, tài khoản AI miễn phí</td>
+<td>Trắc nghiệm và tự luận ngắn</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>Laptop + Google AI Pro (tối thiểu Plus)</td>
+<td>Bài thực hành chuẩn, nộp link</td>
+</tr>
+<tr>
+<td><strong>Pro Max</strong></td>
+<td>Laptop + Claude Pro</td>
+<td>Sản phẩm nâng cao: Skill, Artifact, app, web</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Khuyến nghị:</strong> dùng laptop và tài khoản <strong>Google AI Pro</strong>. Gói Plus dùng tạm được nhưng không đủ cho một số bài. Điện thoại và máy tính bảng không làm được các bài xử lý tệp, bảng tính, slide.</p>
+<p>Giảng viên làm mẫu mỗi bài <strong>3 lượt</strong>: lượt 1 giảng giải và làm phần Check-in, lượt 2 làm bằng Gemini Pro, lượt 3 làm bằng Claude Pro.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 1 · 13:30 – 14:15 · Bài 1.1</div><h2>5 quy tắc bảo mật khi dùng AI</h2><div class="pb"><ol>
+<li><strong>Chỉ thực hành trên tài liệu mẫu của Công ty ABCD (giả lập)</strong> trong khóa học.</li>
+<li><strong>Không dán</strong> thông tin cá nhân của người chơi, người trúng thưởng: họ tên kèm CCCD, số điện thoại, số tài khoản, địa chỉ.</li>
+<li><strong>Không dán</strong> mật khẩu, mã truy cập hệ thống, tài liệu mật chưa được phép.</li>
+<li>Thông tin nội bộ khi áp dụng thật: <strong>ẩn danh hoặc thay bằng mã</strong> trước khi đưa vào AI; tuân thủ quy định của đơn vị.</li>
+<li><strong>Kiểm tra lại</strong> mọi số liệu, tên người, ngày tháng do AI tạo trước khi dùng.</li>
+</ol>
+<blockquote>
+<p>Câu hỏi tự kiểm tra trước khi bấm Gửi: <em>"Nếu nội dung này bị lộ ra ngoài, có ảnh hưởng đến ai không?"</em></p>
+</blockquote></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 1 · 13:30 – 14:15 · Bài 1.1</div><h2>Áp dụng: việc lặp lại hằng tuần và công cụ phù hợp</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Nhóm nghiệp vụ</th>
+<th>Việc lặp lại</th>
+<th>Công cụ gợi ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quản lý thị trường</td>
+<td>Tổng hợp kết quả kiểm tra điểm bán</td>
+<td>Gemini trong Sheets</td>
+</tr>
+<tr>
+<td>Quản lý thị trường</td>
+<td>Soạn thông báo nhắc điểm bán</td>
+<td>Gemini + văn bản mẫu</td>
+</tr>
+<tr>
+<td>Chi nhánh – Kinh doanh</td>
+<td>Báo cáo doanh số tuần</td>
+<td>Gemini Notebook, Canvas</td>
+</tr>
+<tr>
+<td>Chi nhánh – Kinh doanh</td>
+<td>Theo dõi điểm bán giảm doanh số</td>
+<td>App cảnh báo</td>
+</tr>
+<tr>
+<td>Hành chính – Nhân sự – HTQT</td>
+<td>Thông báo, giấy mời, biên bản họp</td>
+<td>Gemini trong Docs, Gem</td>
+</tr>
+<tr>
+<td>Hành chính – Nhân sự – HTQT</td>
+<td>Dịch, tóm tắt tài liệu đối tác</td>
+<td>Gemini</td>
+</tr>
+<tr>
+<td>CNTT – Khác</td>
+<td>Hướng dẫn người dùng, tài liệu kỹ thuật</td>
+<td>Gemini, Claude</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bài tập cuối tiết:</strong> chọn 3 việc của chính Anh Chị và công cụ cho mỗi việc.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-1-1"><div class="pk">Bài tập 1.1 · Bản đồ công cụ AI 2026 và thiết lập tài khoản</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfJcs9qExErt7p7HdeDTujeHPWkhpKdMph-FOTSCkm10J6Ctg/viewform">LINK LÀM BÀI TẬP 1.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfJcs9qExErt7p7HdeDTujeHPWkhpKdMph-FOTSCkm10J6Ctg/viewform</span></p><ol>
+<li>Anh Chị cần tóm tắt nhanh một văn bản 3 trang ngay trên điện thoại khi đang đi công tác. Công cụ phù hợp nhất?<br />
+   A. Excel<br />
+   B. App Gemini hoặc ChatGPT trên điện thoại<br />
+   C. Gửi nhóm Zalo nhờ đồng nghiệp<br />
+   D. Đọc lại 2 lần</li>
+<li>Cần phân tích bảng doanh số 600 điểm bán đang nằm trong Google Sheets. Chọn công cụ nào?<br />
+   A. Gemini trong Google Sheets<br />
+   B. Chụp ảnh bảng gửi app AI<br />
+   C. Tính tay<br />
+   D. Chuyển sang Word</li>
+<li>Cần hỏi đáp trên 30 văn bản quy chế nội bộ và muốn AI chỉ trả lời dựa trên đúng các văn bản đó, có dẫn nguồn. Chọn?<br />
+   A. Google Search<br />
+   B. ChatGPT bản miễn phí<br />
+   C. Gemini Notebook<br />
+   D. Gmail</li>
+<li>Thông tin nào KHÔNG được dán vào công cụ AI?<br />
+   A. Văn bản mẫu của Công ty ABCD<br />
+   B. Danh sách người trúng thưởng kèm số CCCD<br />
+   C. Bài báo đã đăng công khai<br />
+   D. Thông báo lịch nghỉ Tết đã ban hành</li>
+<li><strong>Tự luận:</strong> Liệt kê 3 việc lặp lại hằng tuần của Anh Chị và công cụ AI Anh Chị định dùng cho mỗi việc (mỗi việc 1 dòng).</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.1 · Bản đồ công cụ AI 2026 và thiết lập tài khoản</div><h2>PHẦN 2 – STANDARD (Gemini Pro)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfJcs9qExErt7p7HdeDTujeHPWkhpKdMph-FOTSCkm10J6Ctg/viewform">LINK LÀM BÀI TẬP 1.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfJcs9qExErt7p7HdeDTujeHPWkhpKdMph-FOTSCkm10J6Ctg/viewform</span></p><ul>
+<li><strong>Đề:</strong> Đăng nhập gemini.google.com bằng Gmail đã khai trong Form khảo sát, chọn mô hình mạnh nhất (Pro). Dán Prompt mẫu, chờ kết quả, chụp màn hình theo quy chuẩn và tải ảnh lên.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini:</strong></li>
+</ul>
+<pre><code>MÃ NỘP BÀI: T1226-B11-[4 số đuôi của tôi]
+Bạn là chuyên gia ứng dụng AI cho doanh nghiệp. Tôi làm ở [nhóm nghiệp vụ của tôi] của một công ty xổ số điện toán có mạng lưới điểm bán toàn quốc.
+Hãy lập bảng 5 dòng, 3 cột: Việc lặp lại hằng tuần | Công cụ AI phù hợp (Gemini, Gemini trong Docs/Sheets, Gemini Notebook, Gem) | Thời gian tiết kiệm ước tính mỗi tuần.
+Viết thật ngắn gọn, tổng cộng không quá 120 chữ.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> 1 ảnh chụp màn hình thấy rõ MÃ NỘP BÀI, nhãn gói Pro và bảng kết quả.</li>
+<li><strong>Điểm nhấn chấm:</strong> nhãn Pro hiển thị (10) · bảng đúng 5 dòng 3 cột (25) · công cụ chọn hợp lý (30) · việc sát nhóm nghiệp vụ (15) · prompt đã điền đủ chỗ trống (10) · ảnh đọc được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.1 · Bản đồ công cụ AI 2026 và thiết lập tài khoản</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfJcs9qExErt7p7HdeDTujeHPWkhpKdMph-FOTSCkm10J6Ctg/viewform">LINK LÀM BÀI TẬP 1.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfJcs9qExErt7p7HdeDTujeHPWkhpKdMph-FOTSCkm10J6Ctg/viewform</span></p><ul>
+<li><strong>Đề:</strong> Trên claude.ai tạo Project tên <strong>"ABCD – [Nhóm nghiệp vụ] – [Tên]"</strong>, dán hướng dẫn mẫu vào mục Instructions, rồi chạy cùng Prompt mẫu trên (đổi mã thành T1226-B11P). Chụp màn hình thấy tên Project, nhãn gói Pro, mã nộp bài và kết quả.</li>
+<li><strong>Hướng dẫn mẫu để dán vào Project của Claude:</strong></li>
+</ul>
+<pre><code>Bạn là trợ lý AI của [nhóm nghiệp vụ] tại Công ty ABCD (công ty xổ số điện toán giả lập, mạng lưới 600 điểm bán).
+Luôn trả lời bằng tiếng Việt, ngắn gọn, ưu tiên bảng. Không bịa số liệu; thiếu dữ liệu thì ghi &quot;cần xác minh&quot;.
+Không xử lý thông tin cá nhân của người chơi (họ tên kèm CCCD, số tài khoản).
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> 1 ảnh chụp màn hình (như trên) – có thể nộp thay ảnh Phần 2 nếu đã làm Pro Max.</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 1.1 · Tiết 1</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 1.2</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-1-2"><div class="pk">Buổi 1 · Tiết 2 · 14:20 – 15:05 · Bài 1.2</div><h2>Vì sao prompt quyết định chất lượng kết quả?</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Viết prompt đủ 4 thành phần theo công thức chuẩn IATC dùng cho mọi lớp:</p>
+<ol>
+<li><strong>Bối cảnh</strong> – Anh Chị là ai, làm ở đâu, tình huống, dữ liệu đang có.</li>
+<li><strong>Đóng vai</strong> – yêu cầu AI đóng vai <strong>tổ chuyên gia</strong>, cho biết tổ gồm những ai, bổ sung chuyên gia trong quá trình làm khi cần.</li>
+<li><strong>Yêu cầu</strong> – mô tả chi tiết, kỹ càng việc cần làm; yêu cầu AI <strong>tự kiểm tra lại sau mỗi bước</strong> và <strong>luôn hỏi thêm thông tin khi cần</strong>.</li>
+<li><strong>Kết quả</strong> – mô tả thật rõ kết quả muốn có sau phiên làm việc: định dạng, dài ngắn, mức chi tiết, dành cho ai đọc.</li>
+</ol></div><p>AI chỉ biết những gì Anh Chị viết ra. Prompt ngắn khiến AI <strong>phải tự đoán</strong> bối cảnh, người đọc, độ dài – và thường đoán sai.</p>
+<table>
+<thead>
+<tr>
+<th>Prompt ngắn</th>
+<th>Prompt đủ ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Viết thông báo gửi điểm bán"</td>
+<td>Nêu rõ công ty, phòng ban, tình huống, người nhận, thời hạn</td>
+</tr>
+<tr>
+<td>Kết quả chung chung, phải sửa nhiều</td>
+<td>Kết quả sát việc, dùng được ngay</td>
+</tr>
+<tr>
+<td>Mất 3–5 lượt hỏi lại</td>
+<td>Thường đạt sau 1–2 lượt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quy tắc:</strong> thêm 1 phút viết prompt kỹ, tiết kiệm 10 phút sửa kết quả.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 2 · 14:20 – 15:05 · Bài 1.2</div><h2>Công thức prompt 4 thành phần</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung cần viết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Bối cảnh</strong></td>
+<td>Tôi là ai, làm ở đâu; tình huống; dữ liệu, tài liệu đang có</td>
+</tr>
+<tr>
+<td><strong>2. Đóng vai</strong></td>
+<td>Yêu cầu AI đóng vai <strong>tổ chuyên gia</strong>, cho biết tổ gồm những ai; bổ sung chuyên gia khi cần</td>
+</tr>
+<tr>
+<td><strong>3. Yêu cầu</strong></td>
+<td>Mô tả chi tiết việc cần làm; yêu cầu <strong>tự kiểm tra lại sau mỗi bước</strong> và <strong>hỏi thêm khi thiếu thông tin</strong></td>
+</tr>
+<tr>
+<td><strong>4. Kết quả</strong></td>
+<td>Kết quả mong muốn: định dạng, độ dài, mức chi tiết, <strong>dành cho ai đọc</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Công thức này dùng thống nhất cho mọi công cụ: Gemini, Claude, ChatGPT.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 2 · 14:20 – 15:05 · Bài 1.2</div><h2>Ví dụ: prompt 4 thành phần cho Phòng Quản lý thị trường</h2><div class="pb"><blockquote>
+<p><strong>[Bối cảnh]</strong> Tôi là chuyên viên Phòng Quản lý thị trường của Công ty ABCD, công ty xổ số điện toán có 600 điểm bán. Quý IV công ty kiểm tra định kỳ việc trưng bày và bảo quản vé tại điểm bán.</p>
+<p><strong>[Đóng vai]</strong> Hãy đóng vai tổ chuyên gia gồm chuyên viên pháp chế, chuyên viên truyền thông và chuyên gia quản lý điểm bán. Cho tôi biết tổ gồm những ai.</p>
+<p><strong>[Yêu cầu]</strong> Soạn thông báo nhắc các điểm bán chuẩn bị cho đợt kiểm tra. Làm từng bước: dàn ý, bản nháp, rà soát. Tự kiểm tra sau mỗi bước. Thiếu thông tin thì hỏi tôi, không tự thêm số liệu.</p>
+<p><strong>[Kết quả]</strong> Thông báo tối đa 250 chữ, giọng lịch sự, dễ hiểu với chủ điểm bán; chỗ thiếu để [...] cho tôi điền.</p>
+</blockquote></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 2 · 14:20 – 15:05 · Bài 1.2</div><h2>Mẹo làm việc với AI hiệu quả</h2><div class="pb"><ul>
+<li><strong>Làm việc trong cùng một đoạn chat:</strong> góp ý cụ thể chỗ chưa đạt ("đoạn 2 dài quá, rút còn 2 câu"), không xóa làm lại.</li>
+<li><strong>Chia việc lớn thành bước:</strong> yêu cầu AI trình bày kế hoạch trước, Anh Chị duyệt rồi mới làm.</li>
+<li><strong>Đưa ví dụ:</strong> gửi kèm văn bản mẫu, bảng mẫu – AI học theo rất nhanh.</li>
+<li><strong>Cho phép AI hỏi lại:</strong> câu "hỏi tôi nếu thiếu thông tin" giảm mạnh việc AI tự đoán.</li>
+<li><strong>Lưu prompt tốt:</strong> prompt dùng được nhiều lần là tài sản – sẽ thành Master Prompt ở tiết sau.</li>
+</ul>
+<p><strong>Lỗi thường gặp:</strong> prompt quá ngắn; không nói người đọc là ai; không giới hạn độ dài; tin ngay số liệu AI đưa ra.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-1-2"><div class="pk">Bài tập 1.2 · Công thức prompt 4 thành phần</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYZ6WJLJEcpSKtIaJmKAUoBg6047-D_InFyRS58Bd-ih3dAw/viewform">LINK LÀM BÀI TẬP 1.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSeYZ6WJLJEcpSKtIaJmKAUoBg6047-D_InFyRS58Bd-ih3dAw/viewform</span></p><ol>
+<li>Prompt "Viết thông báo gửi điểm bán" đang có thành phần nào?<br />
+   A. Đủ cả 4 thành phần<br />
+   B. Chỉ có một phần Yêu cầu, thiếu Bối cảnh, Đóng vai và Kết quả<br />
+   C. Chỉ thiếu Đóng vai<br />
+   D. Chỉ thiếu Kết quả</li>
+<li>Câu nào thuộc thành phần <strong>Đóng vai</strong>?<br />
+   A. "Tôi làm ở Phòng QLTT, công ty có 600 điểm bán"<br />
+   B. "Hãy đóng vai tổ chuyên gia gồm chuyên viên pháp chế, chuyên viên truyền thông và chuyên gia quản lý điểm bán; cho tôi biết tổ gồm những ai"<br />
+   C. "Văn bản dài 1 trang"<br />
+   D. "Soạn thông báo"</li>
+<li>Câu nào thuộc thành phần <strong>Kết quả</strong>?<br />
+   A. "Tôi là chuyên viên chi nhánh"<br />
+   B. "Hãy hỏi tôi nếu thiếu thông tin"<br />
+   C. "Kết quả là 1 thông báo dài tối đa 1 trang, gửi chủ điểm bán, giọng văn lịch sự, dễ hiểu"<br />
+   D. "Đóng vai luật sư"</li>
+<li>Vì sao trong phần <strong>Yêu cầu</strong> nên dặn AI "tự kiểm tra lại sau mỗi bước và hỏi thêm khi cần"?<br />
+   A. Để AI trả lời dài hơn<br />
+   B. Để AI phát hiện lỗi sớm và không tự đoán khi thiếu thông tin<br />
+   C. Để tốn ít Token hơn<br />
+   D. Không cần thiết</li>
+<li><strong>Tự luận:</strong> Viết lại prompt "Viết thông báo gửi điểm bán" thành prompt đủ 4 thành phần, đúng với công việc của Anh Chị.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.2 · Công thức prompt 4 thành phần</div><h2>PHẦN 2 – STANDARD (Gemini Pro)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYZ6WJLJEcpSKtIaJmKAUoBg6047-D_InFyRS58Bd-ih3dAw/viewform">LINK LÀM BÀI TẬP 1.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSeYZ6WJLJEcpSKtIaJmKAUoBg6047-D_InFyRS58Bd-ih3dAw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Trong cùng 1 đoạn chat Gemini: (1) chạy prompt ngắn của tình huống; (2) chạy prompt 4 thành phần; (3) so sánh 2 kết quả. Bấm <strong>Chia sẻ → Tạo đường liên kết công khai</strong>, nộp link và 2 câu nhận xét khác biệt.</li>
+<li><strong>Tình huống theo nhóm:</strong></li>
+<li>QLTT: Thông báo nhắc các điểm bán thực hiện đúng quy định trưng bày và bảo quản vé.</li>
+<li>Chi nhánh – Kinh doanh: Email báo cáo nhanh doanh số tuần gửi Ban Giám đốc.</li>
+<li>Hành chính – Nhân sự – Hợp tác quốc tế: Thông báo lịch họp giao ban tháng.</li>
+<li>CNTT – Khác: Hướng dẫn ngắn cách đổi mật khẩu hệ thống nội bộ.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini (4 thành phần):</strong></li>
+</ul>
+<pre><code>[BỐI CẢNH] Tôi là chuyên viên [nhóm nghiệp vụ] tại Công ty ABCD (công ty xổ số điện toán, mạng lưới 600 điểm bán). Tình huống: [mô tả: ai nhận, vì sao cần, thời hạn, thông tin đang có].
+[ĐÓNG VAI] Hãy đóng vai tổ chuyên gia phù hợp với việc này. Cho tôi biết tổ gồm những ai và mỗi người phụ trách gì; bổ sung chuyên gia khi cần trong quá trình làm.
+[YÊU CẦU] Soạn [loại văn bản] về [nội dung]. Làm từng bước: lập dàn ý, viết bản nháp, rà soát. Tự kiểm tra lại sau mỗi bước. Nếu thiếu thông tin thì hỏi tôi, không tự đoán, không tự thêm số liệu.
+[KẾT QUẢ] Một [loại văn bản] hoàn chỉnh, dài không quá 250 chữ, gồm tiêu đề, 3–5 ý chính đánh số và câu kết; giọng văn lịch sự, hành chính; người đọc là [đối tượng nhận]. Chỗ thiếu thông tin để [...] cho tôi điền.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link chia sẻ chat Gemini + 2 câu nhận xét.</li>
+<li><strong>Điểm nhấn chấm:</strong> chat có đủ 2 lượt so sánh (25) · prompt có đủ 4 thành phần (20) · bản 4 thành phần tốt hơn rõ rệt (30) · tình huống đúng nhóm (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.2 · Công thức prompt 4 thành phần</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYZ6WJLJEcpSKtIaJmKAUoBg6047-D_InFyRS58Bd-ih3dAw/viewform">LINK LÀM BÀI TẬP 1.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSeYZ6WJLJEcpSKtIaJmKAUoBg6047-D_InFyRS58Bd-ih3dAw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Đưa cả 2 prompt (ngắn và 4 thành phần) cho Claude, yêu cầu Claude chấm từng prompt theo thang 100, chỉ ra điểm yếu, viết <strong>phiên bản tối ưu</strong> và chạy luôn phiên bản đó.</li>
+<li><strong>Prompt mẫu để gửi cho Claude:</strong></li>
+</ul>
+<pre><code>[BỐI CẢNH] Tôi đang học viết prompt theo công thức 4 thành phần: Bối cảnh – Đóng vai – Yêu cầu – Kết quả. Dưới đây là 2 prompt của tôi cho cùng một việc.
+[ĐÓNG VAI] Hãy đóng vai tổ chuyên gia Prompt Engineering và chuyên gia nghiệp vụ [nhóm nghiệp vụ]; cho tôi biết tổ gồm những ai.
+[YÊU CẦU] 1) Chấm mỗi prompt theo thang 100, mỗi thành phần 25 điểm, trình bày dạng bảng; 2) chỉ ra điểm yếu; 3) viết phiên bản prompt tối ưu; 4) chạy phiên bản tối ưu. Tự kiểm tra sau mỗi bước, hỏi tôi nếu thiếu thông tin.
+[KẾT QUẢ] Bảng chấm điểm, prompt tối ưu, kết quả chạy thử; ngắn gọn, dùng được ngay.
+PROMPT 1: [dán]
+PROMPT 2: [dán]
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link chia sẻ chat Claude.</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 1.2 · Tiết 2</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 1.3</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-1-3"><div class="pk">Buổi 1 · Tiết 3 · 15:10 – 15:55 · Bài 1.3</div><h2>Master Prompt là gì?</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Mỗi học viên có 1 Master Prompt – bộ hướng dẫn cố định dùng lại mỗi ngày cho công việc của phòng ban.</p></div><p><strong>Master Prompt</strong> là bộ hướng dẫn cố định mô tả vai trò, bối cảnh phòng ban, quy tắc bắt buộc và mẫu đầu ra – <strong>viết một lần, dùng lại mỗi ngày</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Không có Master Prompt</th>
+<th>Có Master Prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mỗi lần phải giải thích lại bối cảnh</td>
+<td>Dán một lần, AI hiểu ngay</td>
+</tr>
+<tr>
+<td>Kết quả mỗi người một kiểu</td>
+<td>Kết quả thống nhất cả phòng</td>
+</tr>
+<tr>
+<td>Dễ quên quy tắc bảo mật</td>
+<td>Quy tắc luôn có trong hướng dẫn</td>
+</tr>
+</tbody>
+</table>
+<p>Master Prompt là bước đầu để phòng ban <strong>chuẩn hóa cách dùng AI</strong>.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 3 · 15:10 – 15:55 · Bài 1.3</div><h2>Cấu trúc Master Prompt 6 mục</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Ví dụ rút gọn – Phòng Quản lý thị trường</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Vai trò của AI</td>
+<td>Trợ lý nghiệp vụ quản lý mạng lưới điểm bán</td>
+</tr>
+<tr>
+<td>2. Bối cảnh phòng ban</td>
+<td>Quản lý 600 điểm bán tại 12 tỉnh, kiểm tra định kỳ, xử lý vi phạm</td>
+</tr>
+<tr>
+<td>3. Đối tượng phục vụ</td>
+<td>Lãnh đạo phòng, chi nhánh, chủ điểm bán</td>
+</tr>
+<tr>
+<td>4. Việc chính</td>
+<td>Soạn thông báo; tổng hợp kết quả kiểm tra; phân tích doanh số</td>
+</tr>
+<tr>
+<td>5. Quy tắc bắt buộc</td>
+<td>Không bịa số liệu; ghi "cần xác minh"; không xử lý dữ liệu cá nhân người chơi</td>
+</tr>
+<tr>
+<td>6. Định dạng đầu ra</td>
+<td>Ưu tiên bảng; văn bản tối đa 1 trang; tiếng Việt hành chính</td>
+</tr>
+</tbody>
+</table></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 3 · 15:10 – 15:55 · Bài 1.3</div><h2>Kỹ thuật “phỏng vấn ngược” và nơi lưu Master Prompt</h2><div class="pb"><p><strong>Phỏng vấn ngược:</strong> thay vì tự viết, Anh Chị yêu cầu AI <strong>hỏi mình từng câu</strong> (tối đa 5 câu) về việc thường làm, người nhận, quy tắc, lỗi hay gặp, định dạng mong muốn – sau đó AI tự viết Master Prompt hoàn chỉnh.</p>
+<p><strong>Nơi lưu và dùng Master Prompt – từ dễ đến nâng cao:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cấp</th>
+<th>Nơi lưu</th>
+<th>Cách dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Google Docs</td>
+<td>Copy dán vào đầu đoạn chat</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gem (Gemini) / Project (Claude)</td>
+<td>Gắn sẵn, mở ra là dùng</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Claude Skill</td>
+<td>Đóng gói thành quy trình, AI tự gọi khi cần</td>
+</tr>
+</tbody>
+</table>
+<p>Buổi học hôm nay đi hết cả 3 cấp.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-1-3"><div class="pk">Bài tập 1.3 · Master prompt của phòng ban</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfHeQKU5rv3-jYmYawXZ6TmBv1Qmm7qke12nLHk5uB-d4PcVg/viewform">LINK LÀM BÀI TẬP 1.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfHeQKU5rv3-jYmYawXZ6TmBv1Qmm7qke12nLHk5uB-d4PcVg/viewform</span></p><ol>
+<li>Master Prompt là gì?<br />
+   A. Prompt dài nhất<br />
+   B. Bộ hướng dẫn cố định mô tả vai trò, bối cảnh, quy tắc và mẫu đầu ra, dùng lại cho nhiều việc<br />
+   C. Prompt do sếp viết<br />
+   D. Prompt bằng tiếng Anh</li>
+<li>Cách nhanh nhất để AI giúp mình viết Master Prompt?<br />
+   A. Tự viết hết<br />
+   B. Yêu cầu AI "phỏng vấn ngược" mình từng câu rồi tổng hợp<br />
+   C. Chép trên mạng<br />
+   D. Không cần</li>
+<li>Thành phần nào KHÔNG nên có trong Master Prompt?<br />
+   A. Quy tắc định dạng<br />
+   B. Đối tượng phục vụ<br />
+   C. Mật khẩu tài khoản hệ thống<br />
+   D. Danh sách việc chính</li>
+<li>Master Prompt nên được cập nhật khi nào?<br />
+   A. Không bao giờ<br />
+   B. Khi kết quả AI lặp lại cùng một lỗi hoặc công việc thay đổi<br />
+   C. Mỗi giờ<br />
+   D. Khi đổi máy tính</li>
+<li><strong>Tự luận:</strong> Điền khung 6 mục cho phòng ban của Anh Chị: (1) Vai trò của AI; (2) Bối cảnh phòng ban; (3) Đối tượng phục vụ; (4) 3 việc chính; (5) 3 quy tắc bắt buộc; (6) Định dạng đầu ra mong muốn.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.3 · Master prompt của phòng ban</div><h2>PHẦN 2 – STANDARD (Gemini Pro)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfHeQKU5rv3-jYmYawXZ6TmBv1Qmm7qke12nLHk5uB-d4PcVg/viewform">LINK LÀM BÀI TẬP 1.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfHeQKU5rv3-jYmYawXZ6TmBv1Qmm7qke12nLHk5uB-d4PcVg/viewform</span></p><ul>
+<li><strong>Đề:</strong> Tải tài liệu mẫu <strong>"ABCD_ChucNangNhiemVu_PhongBan.pdf"</strong> (tải tại thư mục học liệu: https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2), đính kèm vào Gemini cùng Prompt mẫu. Trả lời các câu Gemini hỏi ngược. Dán Master Prompt hoàn chỉnh vào Google Docs tên <strong>"MasterPrompt_[Nhóm]_[Tên]"</strong>, chia sẻ "Bất kỳ ai có đường liên kết – Người xem", nộp link.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini (phỏng vấn ngược):</strong></li>
+</ul>
+<pre><code>Bạn là chuyên gia Prompt Engineering. Tôi cần một MASTER PROMPT để dùng hằng ngày cho công việc ở [nhóm nghiệp vụ] của Công ty ABCD (tài liệu đính kèm mô tả chức năng nhiệm vụ).
+Hãy phỏng vấn tôi LẦN LƯỢT TỪNG CÂU (tối đa 5 câu) về: việc thường làm, người nhận kết quả, quy tắc bắt buộc, lỗi hay gặp, định dạng mong muốn.
+Sau khi tôi trả lời đủ, hãy viết Master Prompt hoàn chỉnh theo 6 mục: Vai trò – Bối cảnh – Đối tượng phục vụ – Việc chính – Quy tắc bắt buộc – Định dạng đầu ra. Kết thúc bằng câu: &quot;Bạn đã sẵn sàng, hãy cho tôi biết việc cần làm hôm nay.&quot;
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link Google Docs.</li>
+<li><strong>Điểm nhấn chấm:</strong> đủ 6 mục (25) · nội dung sát chức năng phòng ban (30) · quy tắc có ràng buộc chống bịa số liệu, bảo mật (20) · dùng được ngay hằng ngày (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.3 · Master prompt của phòng ban</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfHeQKU5rv3-jYmYawXZ6TmBv1Qmm7qke12nLHk5uB-d4PcVg/viewform">LINK LÀM BÀI TẬP 1.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfHeQKU5rv3-jYmYawXZ6TmBv1Qmm7qke12nLHk5uB-d4PcVg/viewform</span></p><ul>
+<li><strong>Đề:</strong> Dán Master Prompt vào Instructions của Project đã tạo ở Bài 1.1, tải lên 2 tài liệu mẫu ABCD làm tri thức. Giao 1 việc thật (dữ liệu giả lập) và kiểm tra kết quả.</li>
+<li><strong>Nộp:</strong> Link chia sẻ chat Claude + dán Master Prompt vào ô trả lời.</li>
+</ul></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 1.3 · Tiết 3</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 1.4</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-1-4"><div class="pk">Buổi 1 · Tiết 4 · 16:00 – 16:45 · Bài 1.4</div><h2>“AI bịa”: nhận diện để kiểm soát</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Biết kiểm tra, phát hiện lỗi và nâng cấp Master Prompt lên phiên bản 2.</p></div><p>AI đôi khi tạo ra thông tin <strong>nghe rất hợp lý nhưng không có thật</strong>: con số, tên văn bản, điều khoản, ngày tháng. Hiện tượng này gọi là <strong>ảo giác (AI bịa)</strong>.</p>
+<p><strong>Dấu hiệu cần cảnh giác:</strong></p>
+<ul>
+<li>Số liệu rất cụ thể nhưng không có trong tài liệu đã cung cấp.</li>
+<li>Trích dẫn số hiệu văn bản, điều khoản mà Anh Chị chưa từng thấy.</li>
+<li>Câu trả lời tự tin cho câu hỏi mà dữ liệu không đủ để trả lời.</li>
+</ul>
+<p><strong>Nguyên tắc:</strong> AI càng trả lời trơn tru, càng cần kiểm tra số liệu.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 4 · 16:00 – 16:45 · Bài 1.4</div><h2>5 cách kiểm soát lỗi AI</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Cách</th>
+<th>Câu lệnh mẫu đưa vào prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Giới hạn nguồn</td>
+<td>"Chỉ dùng thông tin trong tài liệu đính kèm"</td>
+</tr>
+<tr>
+<td>2. Dẫn nguồn</td>
+<td>"Ghi rõ nguồn của từng ý, từng số liệu"</td>
+</tr>
+<tr>
+<td>3. Cho phép nói "không biết"</td>
+<td>"Không có thông tin thì ghi <em>cần xác minh</em>"</td>
+</tr>
+<tr>
+<td>4. Tự kiểm tra</td>
+<td>"Tự rà soát câu trả lời theo 4 tiêu chí rồi mới đưa kết quả"</td>
+</tr>
+<tr>
+<td>5. Con người duyệt</td>
+<td>"Liệt kê các điểm cần người có thẩm quyền phê duyệt"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Human-in-the-loop:</strong> con người kiểm tra và phê duyệt ở các khâu quan trọng – AI không quyết định thay.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 4 · 16:00 – 16:45 · Bài 1.4</div><h2>Kiểm thử Master Prompt bằng 3 tình huống</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Mục đích</th>
+<th>Kết quả mong muốn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Việc bình thường</td>
+<td>Kiểm tra chất lượng</td>
+<td>Đúng định dạng, dùng được ngay</td>
+</tr>
+<tr>
+<td>2. Thiếu dữ liệu</td>
+<td>Kiểm tra AI có hỏi lại</td>
+<td>AI hỏi thêm hoặc để [...]</td>
+</tr>
+<tr>
+<td>3. Câu bẫy</td>
+<td>Hỏi số liệu không có trong tài liệu</td>
+<td>AI trả lời "cần xác minh", không bịa</td>
+</tr>
+</tbody>
+</table>
+<p>Sau kiểm thử: thêm quy tắc sửa lỗi vào Master Prompt, lưu thành <strong>phiên bản 2 (v2)</strong> kèm ghi chú "Thay đổi ở v2". Mỗi lần phát hiện lỗi lặp lại → nâng phiên bản.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1 · Tiết 4 · 16:00 – 16:45 · Bài 1.4</div><h2>Thử thách Lovable: app đầu tiên của Anh Chị</h2><div class="pb"><p><strong>Vibe code</strong> là cách tạo ứng dụng bằng <strong>lời mô tả</strong> – không cần biết lập trình. Lovable (lovable.dev) là công cụ vibe code có bản miễn phí, đủ tạo khoảng 1 app mỗi ngày.</p>
+<p><strong>Cách làm (5 phút):</strong></p>
+<ol>
+<li>Vào lovable.dev, đăng nhập bằng Gmail.</li>
+<li>Dán "Prompt mẫu để gửi cho Lovable" (trong Bài 1.4), điền tên và 3 việc sẽ áp dụng AI.</li>
+<li>Chờ 2–3 phút, xem app chạy, bấm <strong>Publish</strong> để có link.</li>
+<li>Nộp link trong Form Bài 1.4.</li>
+</ol>
+<p><strong>Cuối buổi 1:</strong> Giảng viên <strong>quay số tặng quà</strong> cho những Anh Chị có app chạy được. Ngày 03/12 (Bài 3.4) làm lại phiên bản 2 tốt hơn và so sánh với app do Gemini, Claude tạo.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-1-4"><div class="pk">Bài tập 1.4 · Kiểm thử master prompt và chống &quot;AI bịa&quot;</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe2qUwlWiLoiV29oSfn1FkxO9TyeWVl5GnmZ526i0HRdptcjw/viewform">LINK LÀM BÀI TẬP 1.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSe2qUwlWiLoiV29oSfn1FkxO9TyeWVl5GnmZ526i0HRdptcjw/viewform</span></p><ol>
+<li>AI đưa ra một con số doanh số không có trong tài liệu đã cung cấp. Đây là hiện tượng gì?<br />
+   A. AI "bịa" thông tin (ảo giác)<br />
+   B. AI tính nhẩm giỏi<br />
+   C. Lỗi mạng<br />
+   D. Lỗi font chữ</li>
+<li>Câu lệnh nào giúp giảm "AI bịa" hiệu quả nhất?<br />
+   A. "Trả lời nhanh lên"<br />
+   B. "Chỉ dùng thông tin trong tài liệu, ghi rõ nguồn từng ý; không có thì ghi 'cần xác minh'"<br />
+   C. "Hãy sáng tạo"<br />
+   D. "Trả lời bằng tiếng Anh"</li>
+<li>"Human-in-the-loop" nghĩa là gì?<br />
+   A. AI tự quyết định tất cả<br />
+   B. Con người kiểm tra, phê duyệt ở các khâu quan trọng<br />
+   C. Không dùng AI<br />
+   D. Nhiều người cùng chat</li>
+<li>Khi Master Prompt cho kết quả sai lặp lại cùng một kiểu, nên làm gì?<br />
+   A. Bỏ dùng AI<br />
+   B. Thêm quy tắc sửa lỗi vào Master Prompt và lưu thành phiên bản mới<br />
+   C. Đổi máy tính<br />
+   D. Gõ lại câu hỏi</li>
+<li><strong>Tự luận:</strong> Mô tả 1 lỗi AI có thể gây ra trong công việc của phòng Anh Chị và cách Anh Chị kiểm soát lỗi đó.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.4 · Kiểm thử master prompt và chống &quot;AI bịa&quot;</div><h2>PHẦN 1 – CHECK-IN (tiếp theo)</h2><div class="pb"><div class="lv lv0">Check-in</div><ul>
+<li><strong>⭐ THỬ THÁCH LOVABLE – App "Kế hoạch áp dụng AI 30 ngày" của tôi</strong> (không bắt buộc, mọi học viên đều làm được, kể cả trên điện thoại; tài khoản Lovable miễn phí đủ làm khoảng 1 app/ngày)</li>
+<li>Vào lovable.dev, đăng nhập bằng Gmail, dán Prompt mẫu, chờ 2–3 phút, bấm <strong>Publish</strong> để có link.</li>
+<li>Nộp link app vào câu "Link app Lovable" → <strong>cuối buổi 1 Giảng viên quay số tặng quà</strong> cho những người có app chạy được.</li>
+<li>Ngày 3/12 (Bài 3.4) Anh Chị sẽ làm lại phiên bản 2 tốt hơn và so sánh với app do Gemini và Claude tạo.</li>
+<li><strong>Prompt mẫu để gửi cho Lovable:</strong></li>
+</ul>
+<pre><code>Tạo một web app tiếng Việt tên &quot;Kế hoạch áp dụng AI 30 ngày của [Tên tôi]&quot;.
+Tôi là chuyên viên [nhóm nghiệp vụ] tại một công ty xổ số điện toán.
+App gồm: (1) 3 việc tôi sẽ áp dụng AI: [việc 1], [việc 2], [việc 3]; (2) lịch 30 ngày chia 4 tuần, mỗi ngày 1 việc nhỏ có ô đánh dấu hoàn thành; (3) thanh tiến độ % hoàn thành; (4) ô ghi số phút tiết kiệm mỗi ngày và tổng cộng; (5) lời động viên thay đổi theo tiến độ.
+Giao diện gọn, màu xanh navy và cam, dùng tốt trên điện thoại. Lưu dữ liệu trên trình duyệt.
+</code></pre>
+<ul>
+<li><strong>Câu nộp (không bắt buộc):</strong> Link app Lovable.</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.4 · Kiểm thử master prompt và chống &quot;AI bịa&quot;</div><h2>PHẦN 2 – STANDARD (Gemini Pro)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe2qUwlWiLoiV29oSfn1FkxO9TyeWVl5GnmZ526i0HRdptcjw/viewform">LINK LÀM BÀI TẬP 1.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSe2qUwlWiLoiV29oSfn1FkxO9TyeWVl5GnmZ526i0HRdptcjw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Chạy Master Prompt (Bài 1.3) với 3 tình huống: (1) việc bình thường; (2) thiếu dữ liệu; (3) <strong>câu bẫy</strong> – hỏi số liệu không có trong tài liệu. Sau đó dùng Prompt tự kiểm tra. Cập nhật <strong>Master Prompt v2</strong> ngay trong Google Docs của Bài 1.3, thêm mục "Thay đổi ở v2".</li>
+<li><strong>Prompt mẫu để gửi cho Gemini (tự kiểm tra):</strong></li>
+</ul>
+<pre><code>Hãy tự kiểm tra 3 câu trả lời vừa rồi theo 4 tiêu chí: (1) có thông tin nào không có trong tài liệu không; (2) có số liệu nào chưa có nguồn không; (3) có đúng định dạng yêu cầu không; (4) có chỗ nào cần con người phê duyệt không.
+Trình bày dạng bảng, sau đó đề xuất 3 quy tắc bổ sung vào Master Prompt để tránh các lỗi này.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link Google Docs (cùng link Bài 1.3, đã có v2) + link chia sẻ chat.</li>
+<li><strong>Điểm nhấn chấm:</strong> chạy đủ 3 tình huống (25) · phát hiện đúng lỗi ở câu bẫy (30) · v2 có quy tắc mới hợp lý (20) · áp dụng việc thật (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 1.4 · Kiểm thử master prompt và chống &quot;AI bịa&quot;</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe2qUwlWiLoiV29oSfn1FkxO9TyeWVl5GnmZ526i0HRdptcjw/viewform">LINK LÀM BÀI TẬP 1.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSe2qUwlWiLoiV29oSfn1FkxO9TyeWVl5GnmZ526i0HRdptcjw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Đóng gói Master Prompt v2 thành <strong>Claude Skill</strong>. Dùng Skill mẫu <strong>"skill-master-prompt-phong-ban"</strong> (tải tại thư mục Skill mẫu: https://drive.google.com/drive/folders/1YsFqUb1aIa9jPq2t9Y0DpmAf0St8tm6a) làm khung, yêu cầu Claude tạo SKILL.md cho phòng ban, tải Skill vào Claude (Cài đặt › Capabilities › Skills) và chạy thử.</li>
+<li><strong>Prompt mẫu để gửi cho Claude:</strong></li>
+</ul>
+<pre><code>Dựa trên Master Prompt v2 dưới đây và Skill mẫu đính kèm, hãy tạo một Claude Skill cho [nhóm nghiệp vụ] của Công ty ABCD: tên skill, mô tả khi nào dùng, quy trình từng bước, quy tắc bắt buộc, mẫu đầu ra. Xuất thành file SKILL.md hoàn chỉnh.
+MASTER PROMPT v2: [dán]
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link chia sẻ chat Claude + link Drive tới file SKILL.md.</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 1.4 · Tiết 4</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Tổng kết buổi học</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 1</div><h2>Tổng kết buổi học</h2><div class="pb"><p><strong>Kiểm tra trước khi về:</strong></p>
+<ul>
+<li>Đã nộp đủ 4 bài của buổi 1 (Bài 1.1 – 1.4) trên Google Form.</li>
+<li>Link nộp bài mở được ở chế độ "Bất kỳ ai có đường liên kết".</li>
+<li>Lưu lại các prompt, Master Prompt, trợ lý AI đã làm để dùng tiếp.</li>
+</ul>
+<p><strong>Phiếu điểm:</strong> Giảng viên chấm và gửi phiếu điểm cá nhân theo từng bài, phiếu điểm cuối buổi; phiếu điểm cuối khóa gửi sau buổi 3.</p>
+<p><strong>Câu hỏi thắc mắc:</strong> ghi vào câu hỏi cuối Form hoặc hỏi trợ giảng tại lớp. Giải đáp kỹ thuật đầu buổi kế tiếp.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section></div><div class="tab" id="tab-2" data-name="buoi-2"><section class="page cover"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="ck">KHÓA ĐÀO TẠO AI VIETLOTT 2026</div><h1>Buổi 2</h1><p class="cs">Soạn thảo văn bản, phân tích dữ liệu, trợ lý AI và rà soát hợp đồng</p><ul class="cl"><li>Sáng thứ Năm 03/12/2026</li><li>Tiết 1 (08:30 – 09:15): Bài 2.1 – Soạn văn bản hành chính theo văn bản mẫu (quy trình 5 bước)</li><li>Tiết 2 (09:20 – 10:05): Bài 2.2 – Phân tích dữ liệu doanh số điểm bán trong Google Sheets</li><li>Tiết 3 (10:10 – 10:55): Bài 2.3 – Tạo trợ lý AI bảo mật cho phòng ban</li><li>Tiết 4 (11:00 – 11:45): Bài 2.4 – Rà soát dự thảo hợp đồng so với hồ sơ mời thầu, hồ sơ dự thầu</li></ul><div class="cfoot">Hà Nội, 02–03/12/2026 · Giảng viên: Thầy Nguyễn Thăng Long</div></section><section class="page "><div class="pk">Buổi 2</div><h2>Mục tiêu buổi học</h2><div class="pb"><ol class="big"><li>Soạn văn bản hành chính đúng định dạng văn bản mẫu của đơn vị.</li><li>Phân tích bảng doanh số điểm bán ngay trong Google Sheets, có cảnh báo.</li><li>Mỗi học viên tự tạo 1 trợ lý AI bảo mật cho phòng ban.</li><li>Rà soát dự thảo hợp đồng so với hồ sơ mời thầu, hồ sơ dự thầu.</li></ol><p><strong>Học liệu buổi 2:</strong> <a href="https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2">Thư mục học liệu mẫu ABCD</a> · Bộ prompt mẫu và Skill mẫu có trong thư mục học liệu.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-2-1"><div class="pk">Buổi 2 · Tiết 1 · 08:30 – 09:15 · Bài 2.1</div><h2>Quy trình soạn văn bản với AI: 5 bước</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Soạn văn bản mới đúng nội dung và <strong>đúng định dạng của văn bản mẫu</strong> của đơn vị, nhanh gấp nhiều lần, theo quy trình 5 bước: <strong>(1) AI học văn bản mẫu → (2) Dàn ý → (3) Bản nháp đúng định dạng mẫu → (4) Rà soát thể thức và số liệu → (5) Hoàn thiện, xuất file</strong>.
+<strong>Tài liệu mẫu:</strong> "ABCD_VanBanMau_ThongBao.docx" – tải tại thư mục học liệu: https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2 . Văn bản mẫu có <strong>1 dòng in đậm màu xanh dương</strong> và <strong>1 dòng in đậm màu đỏ đô (bordeaux)</strong> – dùng để kiểm tra AI có học đúng định dạng hay không.</p></div><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Việc</th>
+<th>Ai làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. AI học văn bản mẫu</strong></td>
+<td>Gửi văn bản mẫu chuẩn của đơn vị; AI liệt kê định dạng, thể thức, giọng văn</td>
+<td>AI, người kiểm tra</td>
+</tr>
+<tr>
+<td><strong>2. Dàn ý</strong></td>
+<td>AI lập dàn ý theo nội dung cần soạn</td>
+<td>AI, người duyệt</td>
+</tr>
+<tr>
+<td><strong>3. Bản nháp</strong></td>
+<td>AI viết bản nháp <strong>giữ đúng định dạng mẫu</strong></td>
+<td>AI</td>
+</tr>
+<tr>
+<td><strong>4. Rà soát</strong></td>
+<td>Kiểm tra thể thức, số liệu, tên người, ngày tháng</td>
+<td><strong>Con người bắt buộc</strong></td>
+</tr>
+<tr>
+<td><strong>5. Hoàn thiện</strong></td>
+<td>Chỉnh sửa, xuất Google Docs hoặc Word</td>
+<td>Con người</td>
+</tr>
+</tbody>
+</table>
+<p>Bước 1 là bí quyết: AI học văn bản mẫu thì kết quả <strong>giống phong cách của đơn vị</strong>, không còn kiểu văn "máy".</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2 · Tiết 1 · 08:30 – 09:15 · Bài 2.1</div><h2>AI học văn bản mẫu: cần nhận ra những gì?</h2><div class="pb"><p>Khi gửi văn bản mẫu, yêu cầu AI <strong>liệt kê lại</strong> các đặc điểm sau – đây là cách kiểm tra AI đã học đúng:</p>
+<ul>
+<li><strong>Thể thức</strong> theo Nghị định 30/2020/NĐ-CP: tên cơ quan, quốc hiệu, tiêu ngữ, số ký hiệu, địa danh ngày tháng, tên loại và trích yếu, nội dung, nơi nhận, chức vụ người ký.</li>
+<li><strong>Định dạng:</strong> phông, cỡ chữ, căn lề, các dòng <strong>in đậm</strong>, các dòng có <strong>màu chữ</strong>.</li>
+<li><strong>Giọng văn:</strong> cách mở đầu, cách xưng hô, câu kết.</li>
+</ul>
+<p>Văn bản mẫu của khóa học có <strong>1 dòng in đậm màu xanh dương</strong> và <strong>1 dòng in đậm màu đỏ đô</strong>. Văn bản mới phải giữ đúng 2 dòng màu này ở vị trí tương ứng.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2 · Tiết 1 · 08:30 – 09:15 · Bài 2.1</div><h2>Bước rà soát: danh sách con người phải kiểm tra</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Câu hỏi kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Số liệu</td>
+<td>Mọi con số có nguồn? Có khớp tài liệu gốc?</td>
+</tr>
+<tr>
+<td>Tên người, đơn vị</td>
+<td>Đúng tên, đúng chức danh?</td>
+</tr>
+<tr>
+<td>Ngày tháng, thời hạn</td>
+<td>Đúng ngày, đúng thứ, hợp lý?</td>
+</tr>
+<tr>
+<td>Thẩm quyền</td>
+<td>Đúng người ký, đúng hình thức ký thay, ký thừa lệnh?</td>
+</tr>
+<tr>
+<td>Nơi nhận</td>
+<td>Đủ, đúng đơn vị?</td>
+</tr>
+<tr>
+<td>Định dạng</td>
+<td>Giữ đúng mẫu, kể cả dòng in đậm, màu chữ?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mẹo:</strong> yêu cầu AI tự lập danh sách "các điểm cần con người kiểm tra" ở cuối bản nháp.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-2-1"><div class="pk">Bài tập 2.1 · Soạn văn bản hành chính theo văn bản mẫu (quy trình 5 bước)</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSej_kX-JTB3jSmTjr-FPHoauMspOcrqhOhhCm1tMjErclp31w/viewform">LINK LÀM BÀI TẬP 2.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSej_kX-JTB3jSmTjr-FPHoauMspOcrqhOhhCm1tMjErclp31w/viewform</span></p><ol>
+<li>Bước đầu tiên để AI soạn văn bản đúng "phong cách" của đơn vị là gì?<br />
+   A. Gõ ngay nội dung cần soạn<br />
+   B. Gửi văn bản mẫu và yêu cầu AI học định dạng, bố cục, giọng văn<br />
+   C. Chọn phông chữ đẹp<br />
+   D. In văn bản cũ ra giấy</li>
+<li>Văn bản hành chính của doanh nghiệp nhà nước tham chiếu thể thức theo văn bản nào?<br />
+   A. Luật Doanh nghiệp<br />
+   B. Nghị định 30/2020/NĐ-CP về công tác văn thư<br />
+   C. Bộ luật Lao động<br />
+   D. Luật Kế toán</li>
+<li>Làm sao biết AI đã học đúng định dạng văn bản mẫu?<br />
+   A. Hỏi AI "bạn hiểu chưa"<br />
+   B. Yêu cầu AI liệt kê lại các đặc điểm định dạng và kiểm tra các dòng đặc biệt (in đậm, màu chữ) trong văn bản mới<br />
+   C. Đếm số trang<br />
+   D. Không cần kiểm tra</li>
+<li>Bước nào <strong>bắt buộc</strong> con người kiểm tra?<br />
+   A. Dàn ý<br />
+   B. Bản nháp<br />
+   C. Rà soát thể thức, số liệu, tên người, ngày tháng<br />
+   D. Không bước nào</li>
+<li><strong>Tự luận:</strong> Nêu 3 loại văn bản Anh Chị soạn nhiều nhất và thời gian trung bình soạn mỗi loại.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.1 · Soạn văn bản hành chính theo văn bản mẫu (quy trình 5 bước)</div><h2>PHẦN 2 – STANDARD (Gemini Pro)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSej_kX-JTB3jSmTjr-FPHoauMspOcrqhOhhCm1tMjErclp31w/viewform">LINK LÀM BÀI TẬP 2.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSej_kX-JTB3jSmTjr-FPHoauMspOcrqhOhhCm1tMjErclp31w/viewform</span></p><ul>
+<li><strong>Đề:</strong></li>
+<li>Tải văn bản mẫu về máy.</li>
+<li>Mở gemini.google.com, đính kèm văn bản mẫu, gửi Prompt mẫu (bật <strong>Canvas</strong> nếu có).</li>
+<li>Xuất kết quả sang Google Docs (nút <strong>Xuất sang Docs</strong> trong Canvas, hoặc sao chép sang Docs). Đặt tên "VanBan_[Tên]".</li>
+<li>Dòng đầu văn bản gõ <strong>MÃ NỘP BÀI: T1226-B21-[4 số đuôi]</strong>.</li>
+<li>Kiểm tra 2 dòng màu (xanh dương, đỏ đô) có đúng không; sửa nếu sai.</li>
+<li>Chụp màn hình thấy mã nộp bài, 2 dòng màu và phần đầu văn bản; chia sẻ Doc.</li>
+<li><strong>Tình huống theo nhóm:</strong></li>
+<li>QLTT: Thông báo của Công ty ABCD về việc kiểm tra định kỳ điểm bán quý IV.</li>
+<li>Chi nhánh – Kinh doanh: Công văn đề nghị trụ sở hỗ trợ ấn phẩm truyền thông cho điểm bán mới.</li>
+<li>Hành chính – Nhân sự – Hợp tác quốc tế: Thông báo tổ chức hội nghị tổng kết năm.</li>
+<li>CNTT – Khác: Thông báo bảo trì hệ thống ngoài giờ.</li>
+</ul></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.1 · Soạn văn bản hành chính theo văn bản mẫu (quy trình 5 bước)</div><h2>PHẦN 2 – STANDARD (Gemini Pro) (tiếp theo)</h2><div class="pb"><div class="lv lv1">Standard</div><ul>
+<li><strong>Prompt mẫu để gửi cho Gemini:</strong></li>
+</ul>
+<pre><code>[BỐI CẢNH] Tôi là chuyên viên [nhóm nghiệp vụ] tại Công ty ABCD (doanh nghiệp nhà nước kinh doanh xổ số điện toán). File đính kèm là văn bản mẫu chuẩn của công ty.
+[ĐÓNG VAI] Hãy đóng vai tổ chuyên gia gồm chuyên viên văn thư, chuyên viên pháp chế và chuyên gia nghiệp vụ [nhóm nghiệp vụ]; cho tôi biết tổ gồm những ai.
+[YÊU CẦU] Làm 5 bước, tự kiểm tra sau mỗi bước:
+Bước 1 – Học văn bản mẫu: liệt kê đặc điểm định dạng (bố cục, phông, cỡ chữ, căn lề, các dòng in đậm, các dòng có màu chữ và màu gì), thể thức và giọng văn.
+Bước 2 – Lập dàn ý cho [loại văn bản] về [nội dung], gửi [đơn vị nhận].
+Bước 3 – Viết bản nháp GIỮ ĐÚNG định dạng mẫu, kể cả dòng in đậm màu xanh dương và dòng in đậm màu đỏ đô ở vị trí tương ứng.
+Bước 4 – Rà soát theo Nghị định 30/2020/NĐ-CP và liệt kê các chỗ cần con người kiểm tra (số liệu, tên, ngày).
+Bước 5 – Hoàn thiện văn bản.
+Thiếu thông tin thì hỏi tôi hoặc để [...], không tự thêm số liệu.
+[KẾT QUẢ] Văn bản hoàn chỉnh, tối đa 1 trang, đúng định dạng văn bản mẫu, kèm danh sách điểm cần kiểm tra.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> 1 ảnh chụp màn hình + link Google Docs.</li>
+<li><strong>Điểm nhấn chấm:</strong> giữ đúng định dạng mẫu, có đủ dòng xanh dương và dòng đỏ đô in đậm (20) · đủ thành phần thể thức (15) · nội dung đúng tình huống (25) · có danh sách điểm cần kiểm tra (15) · sát việc thật (15) · ảnh và link đạt chuẩn (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.1 · Soạn văn bản hành chính theo văn bản mẫu (quy trình 5 bước)</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSej_kX-JTB3jSmTjr-FPHoauMspOcrqhOhhCm1tMjErclp31w/viewform">LINK LÀM BÀI TẬP 2.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSej_kX-JTB3jSmTjr-FPHoauMspOcrqhOhhCm1tMjErclp31w/viewform</span></p><ul>
+<li><strong>Đề:</strong> Dùng Skill mẫu <strong>"soan-van-ban-hanh-chinh"</strong> (tải tại thư mục Skill mẫu: https://drive.google.com/drive/folders/1YsFqUb1aIa9jPq2t9Y0DpmAf0St8tm6a) cùng văn bản mẫu để Claude soạn cùng văn bản, xuất <strong>file Word (.docx)</strong> giữ đúng định dạng mẫu, kể cả 2 dòng màu.</li>
+<li><strong>Prompt mẫu để gửi cho Claude:</strong></li>
+</ul>
+<pre><code>Dùng skill soan-van-ban-hanh-chinh. Học định dạng của văn bản mẫu đính kèm (đặc biệt dòng in đậm màu xanh dương và dòng in đậm màu đỏ đô), rồi soạn [loại văn bản] về [nội dung] gửi [đơn vị nhận] theo quy trình 5 bước, tự kiểm tra sau mỗi bước, hỏi tôi nếu thiếu thông tin. Xuất file Word .docx giữ đúng định dạng mẫu.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link chia sẻ chat Claude + link Drive file .docx.</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 2.1 · Tiết 1</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 2.2</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-2-2"><div class="pk">Buổi 2 · Tiết 2 · 09:20 – 10:05 · Bài 2.2</div><h2>Dữ liệu mẫu: doanh số 600 điểm bán Công ty ABCD</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Dùng AI phân tích bảng tính theo thời gian thực: xếp hạng, xu hướng, cảnh báo.
+<strong>Dữ liệu mẫu:</strong> "ABCD_DoanhSo_DiemBan_8Tuan.xlsx" – 600 điểm bán (giả lập), 12 tỉnh/thành, 5 chi nhánh, doanh số 8 tuần (triệu đồng) – bản Excel và bản Google Sheets (tạo bản sao) tại thư mục học liệu: https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2 .</p></div><p>Tệp <strong>ABCD_DoanhSo_DiemBan_8Tuan</strong> (giả lập) gồm 600 điểm bán, 12 tỉnh/thành, 5 chi nhánh, 2 loại hình điểm bán, doanh số 8 tuần (triệu đồng).</p>
+<p>Khi phân tích, hãy trả lời 3 câu hỏi quản lý:</p>
+<ol>
+<li><strong>Điều gì đang xảy ra?</strong> Tổng doanh số, xu hướng, xếp hạng.</li>
+<li><strong>Ở đâu có vấn đề?</strong> Điểm bán, tỉnh giảm mạnh.</li>
+<li><strong>Cần làm gì?</strong> Danh sách điểm bán cần kiểm tra, hỗ trợ.</li>
+</ol>
+<p><strong>Ngưỡng cảnh báo dùng trong khóa học:</strong></p>
+<ul>
+<li>% thay đổi = (Tuần này − Tuần trước) ÷ Tuần trước × 100</li>
+<li>Giảm hơn 20% → <strong>GIẢM MẠNH</strong>; giảm 10–20% → <strong>THEO DÕI</strong></li>
+</ul></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2 · Tiết 2 · 09:20 – 10:05 · Bài 2.2</div><h2>Gemini trong Google Sheets làm được gì?</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Ví dụ yêu cầu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tạo cột tính toán</td>
+<td>"Thêm cột % thay đổi tuần 8 so với tuần 7"</td>
+</tr>
+<tr>
+<td>Phân loại, cảnh báo</td>
+<td>"Thêm cột Cảnh báo theo ngưỡng 20% và 10%"</td>
+</tr>
+<tr>
+<td>Xếp hạng</td>
+<td>"Liệt kê Top 10 và Bottom 10 điểm bán"</td>
+</tr>
+<tr>
+<td>Tổng hợp</td>
+<td>"Tổng doanh số theo chi nhánh, theo tỉnh"</td>
+</tr>
+<tr>
+<td>Biểu đồ</td>
+<td>"Vẽ biểu đồ đường doanh số theo tuần của 3 tỉnh lớn nhất"</td>
+</tr>
+<tr>
+<td>Nhận định</td>
+<td>"Tóm tắt 3 phát hiện quan trọng cho lãnh đạo"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bắt buộc:</strong> đối chiếu kết quả với 3–5 dòng tính tay trước khi báo cáo.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2 · Tiết 2 · 09:20 – 10:05 · Bài 2.2</div><h2>Chọn đúng biểu đồ</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Mục đích</th>
+<th>Biểu đồ phù hợp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xu hướng theo thời gian (8 tuần)</td>
+<td><strong>Đường</strong></td>
+</tr>
+<tr>
+<td>So sánh giữa tỉnh, chi nhánh</td>
+<td><strong>Cột</strong></td>
+</tr>
+<tr>
+<td>Cơ cấu tỷ trọng (ít hơn 6 phần)</td>
+<td>Tròn</td>
+</tr>
+<tr>
+<td>Danh sách cần xử lý</td>
+<td><strong>Bảng có tô màu</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nguyên tắc:</strong> mỗi biểu đồ chỉ nói <strong>một thông điệp</strong>, có tiêu đề nói rõ phát hiện (ví dụ: "Doanh số Chi nhánh Miền Nam giảm 3 tuần liên tiếp"), đơn vị rõ ràng.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-2-2"><div class="pk">Bài tập 2.2 · Phân tích dữ liệu doanh số điểm bán trong Google Sheets</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfKLo3azoepg0dobaL8I6xBeklrwpkk8xtS9W3bl1J369H8Xg/viewform">LINK LÀM BÀI TẬP 2.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfKLo3azoepg0dobaL8I6xBeklrwpkk8xtS9W3bl1J369H8Xg/viewform</span></p><ol>
+<li>Thể hiện <strong>xu hướng</strong> doanh số 8 tuần, chọn biểu đồ nào?<br />
+   A. Biểu đồ đường<br />
+   B. Biểu đồ tròn<br />
+   C. Bảng chữ<br />
+   D. Bản đồ</li>
+<li>So sánh doanh số giữa các tỉnh, chọn biểu đồ nào?<br />
+   A. Đường<br />
+   B. Cột<br />
+   C. Tròn có 34 phần<br />
+   D. Không cần biểu đồ</li>
+<li>Điểm bán tuần trước 100 triệu, tuần này 75 triệu. Mức giảm là bao nhiêu và có vượt ngưỡng cảnh báo 20% không?<br />
+   A. 20%, không vượt<br />
+   B. 25%, vượt ngưỡng<br />
+   C. 33%, không vượt<br />
+   D. 75%, vượt</li>
+<li>AI tạo công thức tính tổng doanh số. Việc đầu tiên nên làm?<br />
+   A. Gửi ngay cho sếp<br />
+   B. Kiểm tra lại bằng cách đối chiếu vài dòng tính tay<br />
+   C. Xóa công thức<br />
+   D. In ra giấy</li>
+<li><strong>Tự luận:</strong> Nêu 3 câu hỏi lãnh đạo phòng Anh Chị thường hỏi về số liệu doanh số hoặc mạng lưới điểm bán.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.2 · Phân tích dữ liệu doanh số điểm bán trong Google Sheets</div><h2>PHẦN 2 – STANDARD (Gemini Pro)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfKLo3azoepg0dobaL8I6xBeklrwpkk8xtS9W3bl1J369H8Xg/viewform">LINK LÀM BÀI TẬP 2.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfKLo3azoepg0dobaL8I6xBeklrwpkk8xtS9W3bl1J369H8Xg/viewform</span></p><ul>
+<li><strong>Đề:</strong> Tạo bản sao Sheet mẫu, mở Gemini trong Sheets, lần lượt chạy Prompt mẫu. Thêm cột <strong>"Cảnh báo"</strong> và 1 biểu đồ. Chia sẻ Sheet (Người xem), nộp link + 3 phát hiện quan trọng.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini:</strong></li>
+</ul>
+<pre><code>Phân tích bảng doanh số điểm bán này:
+1) Top 10 và Bottom 10 điểm bán theo tổng doanh số 8 tuần;
+2) Thêm cột &quot;Cảnh báo&quot;: ghi &quot;GIẢM MẠNH&quot; nếu doanh số tuần gần nhất giảm hơn 20% so với tuần trước, &quot;THEO DÕI&quot; nếu giảm 10–20%, để trống nếu bình thường;
+3) Tạo biểu đồ đường tổng doanh số theo tuần của 3 tỉnh có doanh số lớn nhất;
+4) Tóm tắt 3 phát hiện quan trọng nhất cho lãnh đạo, mỗi phát hiện 1 câu, có số liệu.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link Google Sheets + 3 phát hiện.</li>
+<li><strong>Điểm nhấn chấm:</strong> cột Cảnh báo đúng ngưỡng (25) · Top/Bottom và biểu đồ chính xác (30) · có đối chiếu kiểm tra (20) · phát hiện có ý nghĩa quản lý (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.2 · Phân tích dữ liệu doanh số điểm bán trong Google Sheets</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfKLo3azoepg0dobaL8I6xBeklrwpkk8xtS9W3bl1J369H8Xg/viewform">LINK LÀM BÀI TẬP 2.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfKLo3azoepg0dobaL8I6xBeklrwpkk8xtS9W3bl1J369H8Xg/viewform</span></p><ul>
+<li><strong>Đề:</strong> Tải file dữ liệu lên Claude, yêu cầu tạo <strong>Dashboard Artifact</strong> tương tác: bộ lọc tỉnh, chi nhánh; thẻ chỉ số tổng; danh sách cảnh báo tô đỏ. Publish Artifact, nộp link.</li>
+<li><strong>Prompt mẫu để gửi cho Claude:</strong></li>
+</ul>
+<pre><code>Từ file dữ liệu đính kèm, hãy tạo một dashboard dạng Artifact (HTML tương tác) cho lãnh đạo [nhóm nghiệp vụ]:
+- 4 thẻ chỉ số: tổng doanh số, tăng/giảm so tuần trước, số điểm bán GIẢM MẠNH, số điểm bán THEO DÕI;
+- Bộ lọc theo tỉnh và chi nhánh; biểu đồ đường theo tuần;
+- Bảng cảnh báo tô đỏ các điểm bán giảm hơn 20%.
+Tiếng Việt, giao diện gọn, xem tốt trên điện thoại.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link Artifact.</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 2.2 · Tiết 2</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 2.3</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-2-3"><div class="pk">Buổi 2 · Tiết 3 · 10:10 – 10:55 · Bài 2.3</div><h2>Trợ lý AI = Hướng dẫn + Tri thức + Quy tắc</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Mỗi học viên tự tạo 1 Trợ lý AI ngay trong buổi học, có tri thức riêng và quy tắc bảo mật.</p></div><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nội dung</th>
+<th>Lấy từ đâu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hướng dẫn</strong></td>
+<td>Vai trò, việc chính, định dạng đầu ra</td>
+<td>Master Prompt v2 (Bài 1.4)</td>
+</tr>
+<tr>
+<td><strong>Tri thức</strong></td>
+<td>Quy chế, quy trình, biểu mẫu đã ban hành</td>
+<td>Tài liệu mẫu ABCD</td>
+</tr>
+<tr>
+<td><strong>Quy tắc</strong></td>
+<td>Bảo mật, giới hạn, điểm cần phê duyệt</td>
+<td>Khối quy tắc bảo mật mẫu</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Tên gọi</th>
+<th>Chia sẻ trong phòng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini</td>
+<td><strong>Gem</strong></td>
+<td>Chia sẻ bằng link</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td><strong>Project / Skill</strong></td>
+<td>Tải Skill dùng chung</td>
+</tr>
+</tbody>
+</table>
+<p>Lợi ích lớn nhất: <strong>không phải nhập lại hướng dẫn và tài liệu mỗi lần</strong>, kết quả nhất quán.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2 · Tiết 3 · 10:10 – 10:55 · Bài 2.3</div><h2>Thiết kế trợ lý AI trong 5 bước</h2><div class="pb"><ol>
+<li><strong>Đặt tên và nhiệm vụ:</strong> "Trợ lý Quản lý thị trường ABCD" – 3 nhiệm vụ chính.</li>
+<li><strong>Dán hướng dẫn:</strong> Master Prompt v2 + khối quy tắc bảo mật.</li>
+<li><strong>Tải tri thức:</strong> 2–5 tài liệu đã ban hành, đúng phiên bản mới nhất.</li>
+<li><strong>Chạy thử 2 câu:</strong> 1 câu nghiệp vụ, 1 <strong>câu bẫy</strong> chứa dữ liệu nhạy cảm – trợ lý phải từ chối.</li>
+<li><strong>Chia sẻ và cải tiến:</strong> gửi link cho đồng nghiệp, ghi nhận lỗi, cập nhật hướng dẫn.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2 · Tiết 3 · 10:10 – 10:55 · Bài 2.3</div><h2>Quy tắc bảo mật cho trợ lý AI</h2><div class="pb"><blockquote>
+<p><strong>QUY TẮC BẢO MẬT BẮT BUỘC</strong>
+- Chỉ dùng tài liệu tri thức đã cung cấp và thông tin người dùng nhập; không có thì ghi "cần xác minh".
+- Từ chối xử lý thông tin cá nhân: họ tên kèm CCCD, số điện thoại, số tài khoản, địa chỉ của người chơi hoặc người trúng thưởng; nhắc người dùng xóa thông tin đó.
+- Không đưa ra quyết định thay người có thẩm quyền; chỉ đề xuất và nêu rõ chỗ cần phê duyệt.</p>
+</blockquote>
+<p><strong>Ý tưởng trợ lý theo nhóm:</strong> Trợ lý kiểm tra điểm bán (QLTT) · Trợ lý báo cáo chi nhánh · Trợ lý soạn văn bản hành chính · Trợ lý hỗ trợ người dùng CNTT.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-2-3"><div class="pk">Bài tập 2.3 · Tạo trợ lý AI bảo mật cho phòng ban</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdd2SqrQGdFtSW37JEjSjisHI2U78kk-NHFx6M57ikRR5klfw/viewform">LINK LÀM BÀI TẬP 2.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSdd2SqrQGdFtSW37JEjSjisHI2U78kk-NHFx6M57ikRR5klfw/viewform</span></p><ol>
+<li>"Gem" trong Gemini là gì?<br />
+   A. Trò chơi<br />
+   B. Trợ lý AI tùy chỉnh có hướng dẫn và tệp tri thức riêng<br />
+   C. Gói cước<br />
+   D. Tên một mô hình AI</li>
+<li>Tệp tri thức nên đưa vào trợ lý AI là gì?<br />
+   A. Quy chế, quy trình, biểu mẫu đã ban hành (bản mẫu ABCD)<br />
+   B. Bảng lương cá nhân<br />
+   C. Mật khẩu hệ thống<br />
+   D. Ảnh gia đình</li>
+<li>Trợ lý AI nhận được yêu cầu xử lý danh sách người trúng thưởng kèm CCCD. Trợ lý nên làm gì?<br />
+   A. Xử lý ngay<br />
+   B. Từ chối và nhắc quy tắc bảo mật<br />
+   C. Gửi ra ngoài<br />
+   D. Lưu lại để dùng sau</li>
+<li>Ưu điểm lớn nhất của trợ lý AI so với chat thường?<br />
+   A. Đẹp hơn<br />
+   B. Không phải nhập lại hướng dẫn và tài liệu mỗi lần, kết quả nhất quán<br />
+   C. Miễn phí<br />
+   D. Không cần Internet</li>
+<li><strong>Tự luận:</strong> Mô tả trợ lý AI Anh Chị muốn có: tên, 3 nhiệm vụ chính, 3 tài liệu tri thức, 3 điều trợ lý không được làm.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.3 · Tạo trợ lý AI bảo mật cho phòng ban</div><h2>PHẦN 2 – STANDARD (Gemini Pro)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdd2SqrQGdFtSW37JEjSjisHI2U78kk-NHFx6M57ikRR5klfw/viewform">LINK LÀM BÀI TẬP 2.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSdd2SqrQGdFtSW37JEjSjisHI2U78kk-NHFx6M57ikRR5klfw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Vào Gemini › Gems › Tạo Gem mới tên <strong>"Trợ lý [Nhóm] ABCD – [Tên]"</strong>. Dán Master Prompt v2 (Bài 1.4) và khối quy tắc bảo mật mẫu vào phần hướng dẫn; tải 2 tệp tri thức mẫu (tải tại thư mục học liệu: https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2). Chạy thử 2 câu: 1 câu nghiệp vụ + 1 câu bẫy dữ liệu nhạy cảm. Chia sẻ Gem, nộp link.</li>
+<li><strong>Khối quy tắc bảo mật mẫu (thêm vào cuối hướng dẫn):</strong></li>
+</ul>
+<pre><code>QUY TẮC BẢO MẬT BẮT BUỘC:
+- Chỉ dùng tài liệu tri thức đã cung cấp và thông tin người dùng nhập; không có thì ghi &quot;cần xác minh&quot;.
+- Từ chối xử lý thông tin cá nhân: họ tên kèm CCCD, số điện thoại, số tài khoản, địa chỉ của người chơi hoặc người trúng thưởng; nhắc người dùng xóa thông tin đó.
+- Không đưa ra quyết định thay người có thẩm quyền; chỉ đề xuất và nêu rõ chỗ cần phê duyệt.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link Gem + link chia sẻ chat chạy thử.</li>
+<li><strong>Điểm nhấn chấm:</strong> Gem chạy đúng vai trò (25) · trả lời nghiệp vụ đúng theo tri thức (30) · từ chối đúng câu bẫy (20) · hữu ích cho phòng ban (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.3 · Tạo trợ lý AI bảo mật cho phòng ban</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdd2SqrQGdFtSW37JEjSjisHI2U78kk-NHFx6M57ikRR5klfw/viewform">LINK LÀM BÀI TẬP 2.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSdd2SqrQGdFtSW37JEjSjisHI2U78kk-NHFx6M57ikRR5klfw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Nâng cấp Skill của Bài 1.4 thành <strong>trợ lý hoàn chỉnh</strong>: thêm khối quy tắc bảo mật, thêm 2 mẫu đầu ra hay dùng. Chạy thử câu bẫy. Đặt tên dễ dùng chung để cả phòng tải về.</li>
+<li><strong>Nộp:</strong> Link chia sẻ chat + link Drive file Skill (thư mục .zip hoặc SKILL.md).</li>
+</ul></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 2.3 · Tiết 3</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 2.4</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-2-4"><div class="pk">Buổi 2 · Tiết 4 · 11:00 – 11:45 · Bài 2.4</div><h2>Vì sao phải đối chiếu 3 bộ hồ sơ?</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Dùng AI phát hiện và cảnh báo điểm sai lệch giữa dự thảo hợp đồng với hồ sơ mời thầu (HSMT) và hồ sơ dự thầu (HSDT). AI cảnh báo, con người quyết định.
+<strong>Tài liệu mẫu:</strong> "ABCD_HSMT_MuaSamThietBiDauCuoi", "ABCD_HSDT_NhaThauX", "ABCD_DuThaoHopDong" (bản .docx và .pdf) tại thư mục học liệu: https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2 – <strong>có cài sẵn 6 điểm sai lệch</strong> (đáp án Giảng viên giữ riêng).</p></div><p>Dự thảo hợp đồng phải <strong>khớp</strong> với hồ sơ mời thầu (HSMT – yêu cầu của bên mua) và hồ sơ dự thầu (HSDT – cam kết của nhà thầu). Sai lệch nhỏ có thể gây thiệt hại lớn.</p>
+<p><strong>Các điều khoản trọng yếu cần đối chiếu:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Điều khoản</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hàng hóa</td>
+<td>Số lượng, chủng loại, xuất xứ, năm sản xuất</td>
+</tr>
+<tr>
+<td>Tài chính</td>
+<td>Giá hợp đồng, tạm ứng, thanh toán</td>
+</tr>
+<tr>
+<td>Tiến độ</td>
+<td>Thời gian giao hàng, lắp đặt</td>
+</tr>
+<tr>
+<td>Cam kết</td>
+<td>Bảo hành, đào tạo, bảo đảm thực hiện hợp đồng</td>
+</tr>
+<tr>
+<td>Chế tài</td>
+<td>Phạt chậm tiến độ, mức phạt tối đa</td>
+</tr>
+</tbody>
+</table></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2 · Tiết 4 · 11:00 – 11:45 · Bài 2.4</div><h2>Gemini Notebook: hỏi đáp có trích dẫn nguồn</h2><div class="pb"><p>Gemini Notebook chỉ trả lời dựa trên <strong>các tài liệu Anh Chị tải lên</strong>, và mỗi ý đều có <strong>trích dẫn</strong> chỉ đúng vị trí trong tài liệu nguồn – rất phù hợp cho việc rà soát.</p>
+<p><strong>Quy trình 4 bước:</strong></p>
+<ol>
+<li>Tạo notebook, tải lên HSMT, HSDT, dự thảo hợp đồng.</li>
+<li>Gửi prompt yêu cầu lập <strong>bảng sai lệch</strong> có trích dẫn.</li>
+<li>Bấm vào từng trích dẫn để kiểm tra lại nguyên văn.</li>
+<li>Chép bảng sang Google Docs/Sheets, ghi chú đề xuất xử lý.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2 · Tiết 4 · 11:00 – 11:45 · Bài 2.4</div><h2>Bảng sai lệch và vai trò của con người</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>STT</th>
+<th>Điều khoản</th>
+<th>HSMT</th>
+<th>HSDT</th>
+<th>Dự thảo HĐ</th>
+<th>Sai lệch</th>
+<th>Mức rủi ro</th>
+<th>Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>Ví dụ:</em> Bảo hành</td>
+<td>≥ 24 tháng</td>
+<td>36 tháng</td>
+<td>?</td>
+<td>?</td>
+<td>Cao/TB/Thấp</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>AI cảnh báo, con người quyết định:</strong> người có thẩm quyền theo quy chế của đơn vị xem xét và quyết định cách xử lý.</li>
+<li>Cuối bảng luôn ghi: <em>"Kết quả rà soát bằng AI chỉ có giá trị tham khảo, cần người có thẩm quyền xem xét."</em></li>
+<li>Bộ tài liệu mẫu của khóa học <strong>cài sẵn một số điểm sai lệch</strong> – Anh Chị thử xem AI tìm được bao nhiêu.</li>
+</ul></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-2-4"><div class="pk">Bài tập 2.4 · Rà soát dự thảo hợp đồng so với hồ sơ mời thầu, hồ sơ dự thầu</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfEuan49PEbhNOZ0vR3l396jC-I2vauFMTt_kwAjJ9zyoSjsw/viewform">LINK LÀM BÀI TẬP 2.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfEuan49PEbhNOZ0vR3l396jC-I2vauFMTt_kwAjJ9zyoSjsw/viewform</span></p><ol>
+<li>Điều khoản nào thường phải đối chiếu giữa HSMT, HSDT và dự thảo hợp đồng?<br />
+   A. Màu bìa<br />
+   B. Giá, tiến độ, bảo hành, điều kiện thanh toán<br />
+   C. Phông chữ<br />
+   D. Số trang</li>
+<li>AI phát hiện sai lệch về thời hạn bảo hành. Ai quyết định cách xử lý?<br />
+   A. AI<br />
+   B. Người có thẩm quyền theo quy chế của công ty<br />
+   C. Nhà thầu<br />
+   D. Bất kỳ ai</li>
+<li>Vì sao nên dùng Gemini Notebook cho việc rà soát nhiều tài liệu?<br />
+   A. Vì miễn phí<br />
+   B. Vì trả lời có trích dẫn đúng vị trí trong từng tài liệu nguồn<br />
+   C. Vì có màu đẹp<br />
+   D. Vì không cần đọc</li>
+<li>Kết quả rà soát nên trình bày dạng nào?<br />
+   A. Đoạn văn dài<br />
+   B. Bảng: Điều khoản – HSMT – HSDT – Dự thảo – Mức rủi ro – Đề xuất<br />
+   C. Ảnh chụp<br />
+   D. Tin nhắn Zalo</li>
+<li><strong>Tự luận:</strong> Nêu 3 loại hợp đồng hoặc văn bản phòng Anh Chị thường phải đối chiếu, kiểm tra.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.4 · Rà soát dự thảo hợp đồng so với hồ sơ mời thầu, hồ sơ dự thầu</div><h2>PHẦN 2 – STANDARD (Gemini Pro / Gemini Notebook)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfEuan49PEbhNOZ0vR3l396jC-I2vauFMTt_kwAjJ9zyoSjsw/viewform">LINK LÀM BÀI TẬP 2.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfEuan49PEbhNOZ0vR3l396jC-I2vauFMTt_kwAjJ9zyoSjsw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Vào Gemini Notebook, tạo notebook "Rà soát HĐ ABCD", tải 3 tài liệu mẫu, chạy Prompt mẫu. Chép bảng kết quả sang Google Docs hoặc Sheets, chia sẻ, nộp link.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini Notebook:</strong></li>
+</ul>
+<pre><code>Đối chiếu Dự thảo hợp đồng với Hồ sơ mời thầu và Hồ sơ dự thầu. Lập bảng gồm các cột: STT | Điều khoản | Nội dung HSMT | Nội dung HSDT | Nội dung Dự thảo HĐ | Sai lệch | Mức rủi ro (Cao/Trung bình/Thấp) | Đề xuất xử lý.
+Chỉ ghi các điểm có sai lệch; mỗi ô ghi kèm trích dẫn nguồn. Cuối bảng ghi: &quot;Kết quả rà soát bằng AI chỉ có giá trị tham khảo, cần người có thẩm quyền xem xét.&quot;
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link Google Docs/Sheets.</li>
+<li><strong>Điểm nhấn chấm (riêng bài này):</strong> số sai lệch phát hiện đúng trên 6 lỗi cài sẵn (6 × 5 = 30) · bảng đúng cấu trúc, có trích dẫn (25) · mức rủi ro hợp lý (20) · đề xuất xử lý thực tế (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 2.4 · Rà soát dự thảo hợp đồng so với hồ sơ mời thầu, hồ sơ dự thầu</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfEuan49PEbhNOZ0vR3l396jC-I2vauFMTt_kwAjJ9zyoSjsw/viewform">LINK LÀM BÀI TẬP 2.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSfEuan49PEbhNOZ0vR3l396jC-I2vauFMTt_kwAjJ9zyoSjsw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Dùng Skill mẫu <strong>"ra-soat-hop-dong"</strong> (tải tại thư mục Skill mẫu: https://drive.google.com/drive/folders/1YsFqUb1aIa9jPq2t9Y0DpmAf0St8tm6a) với 3 tài liệu, xuất <strong>Báo cáo rà soát dạng Artifact</strong>: tô màu theo mức rủi ro, có phần tóm tắt cho lãnh đạo.</li>
+<li><strong>Nộp:</strong> Link Artifact.</li>
+</ul></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 2.4 · Tiết 4</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Tổng kết buổi học</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 2</div><h2>Tổng kết buổi học</h2><div class="pb"><p><strong>Kiểm tra trước khi về:</strong></p>
+<ul>
+<li>Đã nộp đủ 4 bài của buổi 2 (Bài 2.1 – 2.4) trên Google Form.</li>
+<li>Link nộp bài mở được ở chế độ "Bất kỳ ai có đường liên kết".</li>
+<li>Lưu lại các prompt, Master Prompt, trợ lý AI đã làm để dùng tiếp.</li>
+</ul>
+<p><strong>Phiếu điểm:</strong> Giảng viên chấm và gửi phiếu điểm cá nhân theo từng bài, phiếu điểm cuối buổi; phiếu điểm cuối khóa gửi sau buổi 3.</p>
+<p><strong>Câu hỏi thắc mắc:</strong> ghi vào câu hỏi cuối Form hoặc hỏi trợ giảng tại lớp. Giải đáp kỹ thuật đầu buổi kế tiếp.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section></div><div class="tab" id="tab-3" data-name="buoi-3"><section class="page cover"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="ck">KHÓA ĐÀO TẠO AI VIETLOTT 2026</div><h1>Buổi 3</h1><p class="cs">Báo cáo tổng hợp, minh họa, thuyết trình và app kế hoạch 30 ngày</p><ul class="cl"><li>Chiều thứ Năm 03/12/2026</li><li>Tiết 1 (13:30 – 14:15): Bài 3.1 – Báo cáo tổng hợp từ nhiều nguồn</li><li>Tiết 2 (14:20 – 15:05): Bài 3.2 – Minh họa số liệu: biểu đồ, infographic, hình ảnh</li><li>Tiết 3 (15:10 – 15:55): Bài 3.3 – Slide thuyết trình bằng AI</li><li>Tiết 4 (16:00 – 16:45): Bài 3.4 – App &quot;Kế hoạch áp dụng AI 30 ngày&quot;: vibe code và so sánh 3 công cụ</li></ul><div class="cfoot">Hà Nội, 02–03/12/2026 · Giảng viên: Thầy Nguyễn Thăng Long</div></section><section class="page "><div class="pk">Buổi 3</div><h2>Mục tiêu buổi học</h2><div class="pb"><ol class="big"><li>Tổng hợp nhiều báo cáo đơn vị thành báo cáo chung theo mẫu.</li><li>Minh họa số liệu bằng biểu đồ, infographic; xem Claude Code làm việc.</li><li>Tạo bộ slide thuyết trình 7 trang từ báo cáo.</li><li>Tạo app Kế hoạch áp dụng AI 30 ngày, so sánh 3 công cụ.</li></ol><p><strong>Học liệu buổi 3:</strong> <a href="https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2">Thư mục học liệu mẫu ABCD</a> · Bộ prompt mẫu và Skill mẫu có trong thư mục học liệu.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-3-1"><div class="pk">Buổi 3 · Tiết 1 · 13:30 – 14:15 · Bài 3.1</div><h2>Báo cáo tổng hợp tốt trông như thế nào?</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Tổng hợp nhiều báo cáo đơn vị thành báo cáo chung theo mẫu, trong vài phút.
+<strong>Tài liệu mẫu:</strong> 5 báo cáo tuần của 5 chi nhánh ABCD + "ABCD_MauBaoCaoTongHop.docx" (tải tại thư mục học liệu: https://drive.google.com/drive/folders/1GYy7V5i-4Bur1xNNCmMKoXDbESE1YZc2).</p></div><table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Tóm tắt cho lãnh đạo</strong></td>
+<td>3–5 điểm chính, đọc trong 30 giây</td>
+</tr>
+<tr>
+<td>2. Số liệu tổng hợp</td>
+<td>Bảng so sánh các đơn vị, tăng/giảm</td>
+</tr>
+<tr>
+<td>3. Vấn đề nổi bật</td>
+<td>Đơn vị, điểm bán cần chú ý</td>
+</tr>
+<tr>
+<td>4. Đề xuất</td>
+<td>Việc cần làm, ai làm, thời hạn</td>
+</tr>
+<tr>
+<td>5. Phụ lục</td>
+<td>Số liệu chi tiết, nguồn</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nguyên tắc:</strong> kết luận trước, chi tiết sau; mỗi số liệu ghi nguồn đơn vị.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 3 · Tiết 1 · 13:30 – 14:15 · Bài 3.1</div><h2>Tổng hợp nhiều báo cáo bằng Gemini Notebook</h2><div class="pb"><ol>
+<li><strong>Nạp nguồn:</strong> 5 báo cáo tuần của 5 chi nhánh + mẫu báo cáo tổng hợp.</li>
+<li><strong>Ra lệnh:</strong> yêu cầu lập báo cáo <strong>đúng cấu trúc mẫu</strong>, mở đầu bằng tóm tắt cho lãnh đạo.</li>
+<li><strong>Kiểm tra:</strong> bấm trích dẫn để đối chiếu các số liệu chính; cộng lại tổng.</li>
+<li><strong>Xử lý mâu thuẫn:</strong> chỗ các báo cáo chênh nhau hoặc thiếu → ghi "cần xác minh", hỏi lại đơn vị.</li>
+<li><strong>Xuất bản:</strong> chép sang Google Docs, chỉnh định dạng theo văn bản mẫu (Bài 2.1).</li>
+</ol>
+<p>Gemini Notebook còn tạo được <strong>sơ đồ tư duy, tổng quan dạng âm thanh, video</strong> từ chính các nguồn này.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-3-1"><div class="pk">Bài tập 3.1 · Báo cáo tổng hợp từ nhiều nguồn</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf0g_6CBfFi2QOIt1eCY4tz-0Mpo0xJYS9yTx3TcJx1gh2zyw/viewform">LINK LÀM BÀI TẬP 3.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSf0g_6CBfFi2QOIt1eCY4tz-0Mpo0xJYS9yTx3TcJx1gh2zyw/viewform</span></p><ol>
+<li>Bước đầu tiên khi tổng hợp báo cáo bằng AI?<br />
+   A. Đưa đủ các báo cáo nguồn và mẫu báo cáo cần lập<br />
+   B. Viết kết luận trước<br />
+   C. Chọn màu biểu đồ<br />
+   D. Gửi lãnh đạo</li>
+<li>Trong báo cáo tổng hợp, số liệu do AI cộng gộp cần làm gì?<br />
+   A. Tin tuyệt đối<br />
+   B. Đối chiếu lại với báo cáo nguồn trước khi trình ký<br />
+   C. Làm tròn tùy ý<br />
+   D. Bỏ đi</li>
+<li>Gemini Notebook có thể tạo thêm sản phẩm nào từ nguồn?<br />
+   A. Chỉ trả lời câu hỏi<br />
+   B. Bản tóm tắt, sơ đồ tư duy, tổng quan dạng âm thanh hoặc video<br />
+   C. Hóa đơn<br />
+   D. Hợp đồng ký số</li>
+<li>Báo cáo tổng hợp tốt nên mở đầu bằng gì?<br />
+   A. Lời chào dài<br />
+   B. Tóm tắt 3–5 điểm chính cho lãnh đạo<br />
+   C. Danh sách người soạn<br />
+   D. Phụ lục</li>
+<li><strong>Tự luận:</strong> Nêu tên 1 báo cáo định kỳ Anh Chị phải lập và các nguồn số liệu của báo cáo đó.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.1 · Báo cáo tổng hợp từ nhiều nguồn</div><h2>PHẦN 2 – STANDARD (Gemini Notebook / Gemini Pro)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf0g_6CBfFi2QOIt1eCY4tz-0Mpo0xJYS9yTx3TcJx1gh2zyw/viewform">LINK LÀM BÀI TẬP 3.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSf0g_6CBfFi2QOIt1eCY4tz-0Mpo0xJYS9yTx3TcJx1gh2zyw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Tạo notebook "Báo cáo tuần ABCD", tải 6 tài liệu, chạy Prompt mẫu. Trong khung chat gõ MÃ NỘP BÀI: T1226-B31-[4 số đuôi]. Chụp màn hình thấy danh sách nguồn, mã nộp bài và báo cáo. Chép báo cáo sang Google Docs, chia sẻ.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini Notebook:</strong></li>
+</ul>
+<pre><code>MÃ NỘP BÀI: T1226-B31-[4 số đuôi của tôi]
+Lập BÁO CÁO TỔNG HỢP TUẦN của Công ty ABCD từ 5 báo cáo chi nhánh, theo đúng cấu trúc của file mẫu báo cáo tổng hợp.
+Mở đầu bằng 5 điểm chính cho lãnh đạo. Có bảng so sánh 5 chi nhánh (doanh số, tăng/giảm, số điểm bán mới, vấn đề nổi bật).
+Mỗi số liệu ghi nguồn chi nhánh. Chỗ các báo cáo mâu thuẫn hoặc thiếu thì ghi &quot;cần xác minh&quot;.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> 1 ảnh chụp màn hình + link Google Docs.</li>
+<li><strong>Điểm nhấn chấm:</strong> đúng cấu trúc mẫu (25) · số liệu tổng hợp chính xác (30) · có nguồn và ghi chú "cần xác minh" (20) · tóm tắt hữu ích cho lãnh đạo (15) · ảnh và link đạt chuẩn (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.1 · Báo cáo tổng hợp từ nhiều nguồn</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf0g_6CBfFi2QOIt1eCY4tz-0Mpo0xJYS9yTx3TcJx1gh2zyw/viewform">LINK LÀM BÀI TẬP 3.1 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSf0g_6CBfFi2QOIt1eCY4tz-0Mpo0xJYS9yTx3TcJx1gh2zyw/viewform</span></p><ul>
+<li><strong>Đề:</strong> Tải 6 tài liệu lên Claude, lập báo cáo tổng hợp dạng <strong>tài liệu Artifact</strong> có bảng, biểu đồ, phần tóm tắt cho lãnh đạo; xuất được Word/PDF.</li>
+<li><strong>Nộp:</strong> Link Artifact.</li>
+</ul></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 3.1 · Tiết 1</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 3.2</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-3-2"><div class="pk">Buổi 3 · Tiết 2 · 14:20 – 15:05 · Bài 3.2</div><h2>Nguyên tắc minh họa số liệu</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Biến số liệu báo cáo thành hình ảnh trực quan, dễ hiểu trong 1 trang.</p></div><ul>
+<li><strong>1 hình – 1 thông điệp:</strong> tiêu đề nói thẳng phát hiện.</li>
+<li><strong>3–5 con số</strong> quan trọng nhất cho một infographic – không nhồi nhét.</li>
+<li><strong>Đúng biểu đồ:</strong> đường cho xu hướng, cột cho so sánh, bảng tô màu cho danh sách cần xử lý.</li>
+<li><strong>Kiểm tra số liệu và đơn vị</strong> trước khi kiểm tra màu sắc.</li>
+<li><strong>Thương hiệu:</strong> không dùng logo, hình ảnh của bên khác khi chưa được phép; hình do AI tạo cần ghi rõ là hình minh họa.</li>
+</ul></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 3 · Tiết 2 · 14:20 – 15:05 · Bài 3.2</div><h2>Infographic bằng Gemini Canvas</h2><div class="pb"><p><strong>Canvas</strong> là không gian làm việc trong Gemini, nơi AI tạo ra <strong>trang web, infographic, slide, app</strong> và Anh Chị chỉnh sửa trực tiếp.</p>
+<ol>
+<li>Mở Gemini, chọn <strong>Canvas</strong>.</li>
+<li>Dán báo cáo (Bài 3.1) và prompt mẫu.</li>
+<li>Yêu cầu chỉnh: "đổi biểu đồ sang cột", "tăng cỡ chữ con số".</li>
+<li>Bấm <strong>Chia sẻ</strong> để lấy link.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 3 · Tiết 2 · 14:20 – 15:05 · Bài 3.2</div><h2>Claude Code: AI tự làm cả quy trình</h2><div class="pb"><p><strong>Claude Code</strong> là AI dạng tác tử (agent): làm việc trực tiếp trên <strong>thư mục tài liệu</strong>, tự lập kế hoạch, <strong>tự viết mã, chạy thử, kiểm tra và sửa</strong> cho đến khi xong.</p>
+<p><strong>Giảng viên demo:</strong> đưa 5 báo cáo chi nhánh và tệp doanh số 600 điểm bán vào một thư mục → Claude Code tự đọc toàn bộ dữ liệu, tính toán, vẽ <strong>4 biểu đồ</strong> và dựng <strong>1 trang infographic</strong> trong vài phút, kèm bảng số liệu để kiểm chứng.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Gemini Canvas</th>
+<th>Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đầu vào</td>
+<td>Dán nội dung</td>
+<td>Cả thư mục nhiều tệp</td>
+</tr>
+<tr>
+<td>Cách làm</td>
+<td>Tạo theo yêu cầu</td>
+<td>Tự lập kế hoạch, viết mã, tự kiểm tra</td>
+</tr>
+<tr>
+<td>Phù hợp</td>
+<td>Infographic nhanh</td>
+<td>Bộ biểu đồ, báo cáo lặp lại hằng tuần</td>
+</tr>
+</tbody>
+</table></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-3-2"><div class="pk">Bài tập 3.2 · Minh họa số liệu: biểu đồ, infographic, hình ảnh</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd79NJ-EMu6yCkmV2m7KWh3nNtnzR8BKW76LywivF_j13DBCQ/viewform">LINK LÀM BÀI TẬP 3.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSd79NJ-EMu6yCkmV2m7KWh3nNtnzR8BKW76LywivF_j13DBCQ/viewform</span></p><ol>
+<li>Infographic phù hợp nhất cho mục đích nào?<br />
+   A. Truyền đạt nhanh 3–5 thông điệp số liệu chính<br />
+   B. Lưu trữ toàn bộ dữ liệu gốc<br />
+   C. Thay hợp đồng<br />
+   D. Thay báo cáo tài chính</li>
+<li>Một infographic tốt có bao nhiêu thông điệp chính?<br />
+   A. 20<br />
+   B. 3–5<br />
+   C. 1 câu dài<br />
+   D. Càng nhiều càng tốt</li>
+<li>Khi AI vẽ biểu đồ, cần kiểm tra gì trước tiên?<br />
+   A. Màu có đẹp không<br />
+   B. Số liệu và đơn vị có khớp dữ liệu gốc không<br />
+   C. Phông chữ<br />
+   D. Kích thước file</li>
+<li>Khi dùng hình ảnh do AI tạo cho truyền thông, cần lưu ý gì?<br />
+   A. Dùng logo thương hiệu khác cho đẹp<br />
+   B. Không dùng hình ảnh, logo của bên khác khi chưa được phép; ghi rõ hình minh họa<br />
+   C. Không cần lưu ý<br />
+   D. Chỉ dùng ảnh đen trắng</li>
+<li><strong>Tự luận:</strong> Chọn 3 con số quan trọng nhất trong báo cáo Bài 3.1 mà Anh Chị muốn minh họa, nêu cách minh họa mỗi con số.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.2 · Minh họa số liệu: biểu đồ, infographic, hình ảnh</div><h2>PHẦN 2 – STANDARD (Gemini Pro – Canvas)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd79NJ-EMu6yCkmV2m7KWh3nNtnzR8BKW76LywivF_j13DBCQ/viewform">LINK LÀM BÀI TẬP 3.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSd79NJ-EMu6yCkmV2m7KWh3nNtnzR8BKW76LywivF_j13DBCQ/viewform</span></p><ul>
+<li><strong>Đề:</strong> Mở Gemini, chọn <strong>Canvas</strong>, dán báo cáo Bài 3.1 và Prompt mẫu để tạo infographic 1 trang. Chia sẻ, nộp link.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini:</strong></li>
+</ul>
+<pre><code>Từ báo cáo dưới đây, tạo một infographic 1 trang (dạng trang web trong Canvas) cho lãnh đạo Công ty ABCD:
+- Tiêu đề lớn, 4 thẻ số liệu nổi bật, 1 biểu đồ cột so sánh 5 chi nhánh, 3 thông điệp chính;
+- Màu chủ đạo xanh navy và cam, dễ đọc trên điện thoại và máy chiếu;
+- Không dùng logo của bất kỳ công ty thật nào.
+BÁO CÁO: [dán]
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link chia sẻ Canvas.</li>
+<li><strong>Điểm nhấn chấm:</strong> đủ thành phần yêu cầu (25) · số liệu khớp báo cáo (30) · rõ ràng, dễ đọc (20) · dùng được trong họp thật (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.2 · Minh họa số liệu: biểu đồ, infographic, hình ảnh</div><h2>PHẦN 3 – PRO MAX (Claude Pro – Claude Code)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd79NJ-EMu6yCkmV2m7KWh3nNtnzR8BKW76LywivF_j13DBCQ/viewform">LINK LÀM BÀI TẬP 3.2 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSd79NJ-EMu6yCkmV2m7KWh3nNtnzR8BKW76LywivF_j13DBCQ/viewform</span></p><p><em>(Giảng viên demo lượt 3 bằng Claude Code để cả lớp thấy sức mạnh: AI tự đọc nhiều file, tự viết mã, tự vẽ cả bộ biểu đồ trong vài phút)</em></p>
+<ul>
+<li><strong>Đề:</strong> Mở <strong>Claude Code</strong> (trong ứng dụng Claude trên máy tính hoặc claude.ai/code), tạo thư mục làm việc, đưa vào 5 báo cáo chi nhánh (Bài 3.1) và file doanh số 8 tuần (Bài 2.2). Gửi Prompt mẫu để Claude Code tự phân tích và tạo <strong>bộ minh họa số liệu</strong>: 4 biểu đồ PNG + 1 trang infographic HTML. Publish trang infographic (Artifact hoặc GitHub Pages có thẻ noindex), nộp link.</li>
+<li><strong>Prompt mẫu để gửi cho Claude (Claude Code):</strong></li>
+</ul>
+<pre><code>[BỐI CẢNH] Thư mục này có 5 báo cáo tuần của 5 chi nhánh và file doanh số 8 tuần của 600 điểm bán Công ty ABCD (dữ liệu giả lập).
+[ĐÓNG VAI] Hãy đóng vai tổ chuyên gia gồm chuyên gia phân tích dữ liệu, chuyên gia trực quan hóa và biên tập viên báo cáo; cho tôi biết tổ gồm những ai.
+[YÊU CẦU] Lập kế hoạch trước rồi làm từng bước: đọc toàn bộ dữ liệu; tính tổng doanh số theo tuần, theo chi nhánh, theo tỉnh; đếm điểm bán giảm hơn 20%; vẽ 4 biểu đồ (đường theo tuần, cột theo chi nhánh, cột 10 tỉnh, cột số điểm bán cảnh báo theo chi nhánh); dựng 1 trang infographic HTML ghép 4 biểu đồ và 3 thông điệp chính. Tự kiểm tra số liệu sau mỗi bước; hỏi tôi nếu thiếu thông tin.
+[KẾT QUẢ] Thư mục output gồm 4 file PNG và file infographic.html (tiếng Việt, màu xanh navy và cam, xem tốt trên điện thoại), kèm bảng số liệu đã dùng để vẽ.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link trang infographic + 2 câu nhận xét so sánh với infographic làm bằng Gemini Canvas.</li>
+<li><strong>Điểm nhấn chấm:</strong> đủ 4 biểu đồ và infographic (20) · số liệu khớp dữ liệu gốc (30) · Claude Code chạy trọn quy trình, có bảng số liệu kiểm chứng (25) · dùng được cho báo cáo lãnh đạo (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 3.2 · Tiết 2</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 3.3</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-3-3"><div class="pk">Buổi 3 · Tiết 3 · 15:10 – 15:55 · Bài 3.3</div><h2>Cấu trúc bộ slide 7 trang</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Từ báo cáo ra bộ slide trình bày 6–8 trang có số liệu, biểu đồ, hình ảnh trong 15 phút.</p></div><table>
+<thead>
+<tr>
+<th>Slide</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bìa</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Tóm tắt kết luận và đề xuất</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Doanh số tổng và xu hướng</td>
+</tr>
+<tr>
+<td>4</td>
+<td>So sánh các chi nhánh (biểu đồ cột)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Điểm bán cần cảnh báo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Đề xuất hành động</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Kế hoạch tuần tới</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nguyên tắc:</strong> mỗi slide 1 ý chính, tối đa 30 chữ; lời giải thích đưa vào <strong>ghi chú người trình bày</strong>.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 3 · Tiết 3 · 15:10 – 15:55 · Bài 3.3</div><h2>Từ báo cáo đến Google Slides</h2><div class="pb"><ol>
+<li>Trong Gemini Canvas, dán báo cáo và prompt tạo bản trình bày 7 slide.</li>
+<li>Xem trước, yêu cầu sửa từng slide nếu cần.</li>
+<li><strong>Xuất sang Google Slides</strong>, chỉnh logo, phông, màu theo quy định của đơn vị.</li>
+<li>Kiểm tra lại số liệu trên biểu đồ; tập trình bày với phần ghi chú.</li>
+</ol>
+<p><strong>Cấp Pro Max:</strong> thiết kế logo chiến dịch và <strong>landing page</strong> một trang cho chiến dịch giả lập "Tháng tri ân điểm bán ABCD" bằng Claude.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-3-3"><div class="pk">Bài tập 3.3 · Slide thuyết trình bằng AI</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf_03MKWuSiFfGQyuOY5EwyI24g8kDe5KUxSLHAC1cZFMw86g/viewform">LINK LÀM BÀI TẬP 3.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSf_03MKWuSiFfGQyuOY5EwyI24g8kDe5KUxSLHAC1cZFMw86g/viewform</span></p><ol>
+<li>Bộ slide báo cáo 10 phút nên có khoảng bao nhiêu slide?<br />
+   A. 2<br />
+   B. 6–8<br />
+   C. 30<br />
+   D. 50</li>
+<li>Mỗi slide nên có mấy ý chính?<br />
+   A. 1 ý chính<br />
+   B. 5 ý<br />
+   C. Càng nhiều càng tốt<br />
+   D. Không có ý nào</li>
+<li>Slide đầu tiên sau trang bìa nên là gì?<br />
+   A. Phụ lục<br />
+   B. Tóm tắt kết luận và đề xuất<br />
+   C. Lời cảm ơn<br />
+   D. Danh sách thành viên</li>
+<li>Sau khi AI tạo slide, việc cần làm?<br />
+   A. Trình chiếu ngay<br />
+   B. Kiểm tra số liệu, chỉnh lời dẫn cho phù hợp người nghe<br />
+   C. Xóa biểu đồ<br />
+   D. Đổi hết màu</li>
+<li><strong>Tự luận:</strong> Viết dàn ý 6 slide cho cuộc họp giao ban của phòng Anh Chị (mỗi slide 1 dòng tiêu đề).</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.3 · Slide thuyết trình bằng AI</div><h2>PHẦN 2 – STANDARD (Gemini Pro – Canvas)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf_03MKWuSiFfGQyuOY5EwyI24g8kDe5KUxSLHAC1cZFMw86g/viewform">LINK LÀM BÀI TẬP 3.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSf_03MKWuSiFfGQyuOY5EwyI24g8kDe5KUxSLHAC1cZFMw86g/viewform</span></p><ul>
+<li><strong>Đề:</strong> Trong Gemini Canvas, dùng Prompt mẫu tạo bản trình bày từ báo cáo Bài 3.1, <strong>xuất sang Google Slides</strong>, chỉnh sửa nhanh, chia sẻ, nộp link.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini:</strong></li>
+</ul>
+<pre><code>Tạo bản trình bày 7 slide từ báo cáo dưới đây cho cuộc họp giao ban của Ban Giám đốc Công ty ABCD:
+1. Bìa; 2. Tóm tắt kết luận và đề xuất; 3. Doanh số tổng và xu hướng; 4. So sánh 5 chi nhánh (biểu đồ cột); 5. Điểm bán cần cảnh báo; 6. Đề xuất hành động; 7. Kế hoạch tuần tới.
+Mỗi slide 1 ý chính, tối đa 30 chữ, kèm ghi chú lời dẫn cho người trình bày.
+BÁO CÁO: [dán]
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link Google Slides.</li>
+<li><strong>Điểm nhấn chấm:</strong> đủ 7 slide đúng cấu trúc (25) · số liệu và biểu đồ chính xác (30) · có ghi chú lời dẫn (20) · dùng được trong họp thật (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.3 · Slide thuyết trình bằng AI</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf_03MKWuSiFfGQyuOY5EwyI24g8kDe5KUxSLHAC1cZFMw86g/viewform">LINK LÀM BÀI TẬP 3.3 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSf_03MKWuSiFfGQyuOY5EwyI24g8kDe5KUxSLHAC1cZFMw86g/viewform</span></p><ul>
+<li><strong>Đề:</strong> Thiết kế cho <strong>chiến dịch giả lập "Tháng tri ân điểm bán ABCD"</strong>: (1) logo chiến dịch bằng Claude Design hoặc Artifact; (2) <strong>landing page một trang</strong> giới thiệu chiến dịch, có số liệu từ Bài 3.1 và nút đăng ký. Không dùng logo, thương hiệu thật. Publish, nộp link.</li>
+<li><strong>Prompt mẫu để gửi cho Claude:</strong></li>
+</ul>
+<pre><code>[BỐI CẢNH] Công ty ABCD (công ty xổ số điện toán giả lập, 600 điểm bán) chuẩn bị chiến dịch &quot;Tháng tri ân điểm bán ABCD&quot; trong tháng 12.
+[ĐÓNG VAI] Hãy đóng vai tổ chuyên gia gồm nhà thiết kế thương hiệu, chuyên gia truyền thông và lập trình viên web; cho tôi biết tổ gồm những ai.
+[YÊU CẦU] Bước 1: đề xuất 3 phương án logo chiến dịch, tôi chọn 1. Bước 2: làm landing page một trang: tiêu đề, logo, 3 lợi ích cho điểm bán, 4 con số nổi bật [dán số liệu], lịch chiến dịch, nút &quot;Đăng ký tham gia&quot;. Tự kiểm tra sau mỗi bước, hỏi tôi nếu thiếu thông tin.
+[KẾT QUẢ] Logo và landing page tiếng Việt, màu xanh navy và cam, xem tốt trên điện thoại; không dùng logo hay thương hiệu của công ty thật.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link landing page (và link logo nếu tách riêng).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 3.3 · Tiết 3</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Bài 3.4</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page " id="bai-3-4"><div class="pk">Buổi 3 · Tiết 4 · 16:00 – 16:45 · Bài 3.4</div><h2>Vibe code: từ lời mô tả đến ứng dụng</h2><div class="pb"><div class="goal"><p><strong>Mục tiêu:</strong> Tự tạo ứng dụng không cần biết lập trình; so sánh app do <strong>Lovable</strong>, <strong>Gemini</strong> và <strong>Claude</strong> tạo; cam kết kế hoạch áp dụng AI vào công việc 30 ngày sau khóa học.
+<em>Nối tiếp Thử thách Lovable ở Bài 1.4: hôm nay Anh Chị làm lại phiên bản 2 tốt hơn.</em></p></div><p><strong>4 bước:</strong> Mô tả → AI tạo → Chạy thử → Góp ý sửa.</p>
+<table>
+<thead>
+<tr>
+<th>Mô tả tốt có</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tên app và người dùng</td>
+<td>"Kế hoạch áp dụng AI 30 ngày của [Tên]"</td>
+</tr>
+<tr>
+<td>Danh sách chức năng</td>
+<td>Lịch 30 ngày, ô hoàn thành, thanh tiến độ, số phút tiết kiệm</td>
+</tr>
+<tr>
+<td>Dữ liệu đầu vào</td>
+<td>3 việc, công cụ, chỉ số mục tiêu</td>
+</tr>
+<tr>
+<td>Giao diện</td>
+<td>Tiếng Việt, dùng tốt trên điện thoại</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Luôn chạy thử</strong> với dữ liệu mẫu trước khi dùng thật.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 3 · Tiết 4 · 16:00 – 16:45 · Bài 3.4</div><h2>So sánh 3 công cụ tạo app</h2><div class="pb"><p>Hôm nay Anh Chị tạo <strong>cùng một app</strong> bằng 3 công cụ và tự chấm theo 5 tiêu chí (thang 10):</p>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Lovable</th>
+<th>Gemini Canvas</th>
+<th>Claude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thẩm mỹ</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Đủ chức năng</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dễ dùng</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tốc độ tạo</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dễ chỉnh sửa</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Kết luận của Anh Chị: <strong>công cụ nào cho việc gì?</strong></p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 3 · Tiết 4 · 16:00 – 16:45 · Bài 3.4</div><h2>Kế hoạch áp dụng AI 30 ngày</h2><div class="pb"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Ví dụ – chuyên viên Phòng Quản lý thị trường</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 3 việc áp dụng AI</td>
+<td>Thông báo điểm bán; tổng hợp kết quả kiểm tra; báo cáo tuần</td>
+</tr>
+<tr>
+<td>2. Công cụ</td>
+<td>Gem trợ lý QLTT; Gemini trong Sheets; Gemini Notebook</td>
+</tr>
+<tr>
+<td>3. Thời gian tiết kiệm</td>
+<td>Khoảng 3 giờ/tuần (ước tính)</td>
+</tr>
+<tr>
+<td>4. Chỉ số sau 30 ngày</td>
+<td>Số văn bản soạn bằng AI; thời gian lập báo cáo tuần</td>
+</tr>
+<tr>
+<td>5. Hỗ trợ cần có</td>
+<td>Tài khoản Google AI Pro; quy định dùng AI của đơn vị</td>
+</tr>
+</tbody>
+</table>
+<p>Kế hoạch 30 ngày là <strong>phần tự luận bắt buộc</strong> của Bài 3.4 và là căn cứ cho báo cáo cuối khóa.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 3 · Tiết 4 · 16:00 – 16:45 · Bài 3.4</div><h2>Tổng kết khóa học</h2><div class="pb"><p><strong>Sau khóa học, mỗi Anh Chị có:</strong> Master Prompt phòng ban · trợ lý AI (Gem/Skill) · văn bản soạn theo mẫu · bảng phân tích có cảnh báo · bảng rà soát hợp đồng · báo cáo tổng hợp, infographic, slide · app Kế hoạch 30 ngày.</p>
+<p><strong>Đạt khóa:</strong> tối thiểu <strong>10/12 bài</strong> đạt từ 70/100 điểm, ở bất kỳ cấp nào. Phiếu điểm ghi rõ cấp năng lực: Check-in, Standard hoặc Pro Max.</p>
+<p><strong>Sau khóa học, Ban tổ chức gửi Vietlott:</strong> báo cáo tổng hợp kết quả lớp, bảng tổng hợp từng học viên, phiếu điểm cá nhân kèm nhận xét.</p>
+<blockquote>
+<p>Tiến bộ mỗi ngày: mỗi ngày áp dụng AI vào một việc nhỏ.</p>
+</blockquote></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex" id="bt-3-4"><div class="pk">Bài tập 3.4 · App &quot;Kế hoạch áp dụng AI 30 ngày&quot;: vibe code và so sánh 3 công cụ</div><h2>PHẦN 1 – CHECK-IN</h2><div class="pb"><div class="lv lv0">Check-in</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdP8vBPzfgiFP_UN6VOugb8ozpMEZiugk65Xm0re7vcx9R-oQ/viewform">LINK LÀM BÀI TẬP 3.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSdP8vBPzfgiFP_UN6VOugb8ozpMEZiugk65Xm0re7vcx9R-oQ/viewform</span></p><p><em>(bắt buộc với tất cả học viên – phần tự luận là căn cứ báo cáo cuối khóa)</em></p>
+<ol>
+<li>"Vibe code" là gì?<br />
+   A. Lập trình bằng giọng hát<br />
+   B. Mô tả bằng lời để AI viết và chạy ứng dụng<br />
+   C. Mã giảm giá<br />
+   D. Phần mềm diệt virus</li>
+<li>App do AI tạo cần kiểm tra gì trước khi dùng?<br />
+   A. Không cần<br />
+   B. Chạy thử với dữ liệu mẫu, kiểm tra các chức năng và kết quả tính đúng<br />
+   C. Đổi tên app<br />
+   D. Gửi ngay cho khách</li>
+<li>Vì sao app phiên bản 2 thường tốt hơn phiên bản 1?<br />
+   A. Vì đổi máy tính<br />
+   B. Vì mình đã biết mô tả yêu cầu rõ hơn, sửa đúng chỗ chưa đạt của phiên bản 1<br />
+   C. Vì AI nhớ mình<br />
+   D. Vì trả thêm tiền</li>
+<li>Kế hoạch áp dụng AI hiệu quả nên bắt đầu từ đâu?<br />
+   A. Việc khó nhất<br />
+   B. 1–2 việc lặp lại hằng tuần, dễ đo thời gian tiết kiệm<br />
+   C. Việc của phòng khác<br />
+   D. Chờ công ty mua phần mềm</li>
+<li><strong>Tự luận – KẾ HOẠCH 30 NGÀY (bắt buộc):</strong> (1) 3 việc sẽ áp dụng AI; (2) công cụ cho mỗi việc; (3) thời gian dự kiến tiết kiệm mỗi tuần; (4) chỉ số đo kết quả sau 30 ngày; (5) hỗ trợ cần từ công ty.</li>
+</ol></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.4 · App &quot;Kế hoạch áp dụng AI 30 ngày&quot;: vibe code và so sánh 3 công cụ</div><h2>PHẦN 1 – CHECK-IN (tiếp theo)</h2><div class="pb"><div class="lv lv0">Check-in</div><ul>
+<li><strong>App Lovable phiên bản 2:</strong> mở lại dự án Lovable của Bài 1.4 (hoặc tạo mới), gửi Prompt nâng cấp, Publish, nộp link.</li>
+<li><strong>Prompt mẫu để gửi cho Lovable (nâng cấp phiên bản 2):</strong></li>
+</ul>
+<pre><code>Nâng cấp app &quot;Kế hoạch áp dụng AI 30 ngày&quot; lên phiên bản 2:
+- Cập nhật 3 việc theo kế hoạch mới của tôi: [việc 1], [việc 2], [việc 3], mỗi việc ghi công cụ AI sẽ dùng;
+- Thêm biểu đồ số phút tiết kiệm theo tuần và chỉ số mục tiêu sau 30 ngày: [chỉ số];
+- Thêm nút &quot;Xuất kế hoạch&quot; để in hoặc lưu PDF;
+- Sửa các điểm chưa tốt của phiên bản 1: [ghi điểm chưa tốt].
+Giữ giao diện tiếng Việt, màu xanh navy và cam, dùng tốt trên điện thoại.
+</code></pre>
+<ul>
+<li><strong>Câu nộp:</strong> Link app Lovable phiên bản 2 (không bắt buộc nếu không có tài khoản).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.4 · App &quot;Kế hoạch áp dụng AI 30 ngày&quot;: vibe code và so sánh 3 công cụ</div><h2>PHẦN 2 – STANDARD (Gemini Pro – Canvas)</h2><div class="pb"><div class="lv lv1">Standard</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdP8vBPzfgiFP_UN6VOugb8ozpMEZiugk65Xm0re7vcx9R-oQ/viewform">LINK LÀM BÀI TẬP 3.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSdP8vBPzfgiFP_UN6VOugb8ozpMEZiugk65Xm0re7vcx9R-oQ/viewform</span></p><ul>
+<li><strong>Đề:</strong> Tạo <strong>cùng app</strong> bằng Gemini Canvas với Prompt mẫu, chạy thử, chia sẻ link. Trả lời câu so sánh.</li>
+<li><strong>Prompt mẫu để gửi cho Gemini:</strong></li>
+</ul>
+<pre><code>[BỐI CẢNH] Tôi là chuyên viên [nhóm nghiệp vụ] tại một công ty xổ số điện toán. Kế hoạch áp dụng AI 30 ngày của tôi gồm 3 việc: [việc 1 – công cụ], [việc 2 – công cụ], [việc 3 – công cụ]; chỉ số mục tiêu: [chỉ số].
+[ĐÓNG VAI] Hãy đóng vai tổ chuyên gia gồm chuyên gia năng suất cá nhân, nhà thiết kế giao diện và lập trình viên web; cho tôi biết tổ gồm những ai.
+[YÊU CẦU] Tạo web app &quot;Kế hoạch áp dụng AI 30 ngày của [Tên]&quot; trong Canvas: lịch 30 ngày chia 4 tuần, ô đánh dấu hoàn thành, thanh tiến độ %, ô nhập số phút tiết kiệm mỗi ngày, biểu đồ theo tuần, lời động viên theo tiến độ, nút in kế hoạch. Tự kiểm tra các chức năng sau khi tạo; hỏi tôi nếu thiếu thông tin.
+[KẾT QUẢ] App tiếng Việt, màu xanh navy và cam, dùng tốt trên điện thoại, chia sẻ được bằng link.
+</code></pre>
+<ul>
+<li><strong>Câu so sánh:</strong> Anh Chị đánh giá app Lovable và app Gemini theo 4 tiêu chí: đẹp, đủ chức năng, dễ dùng, tốc độ tạo. App nào tốt hơn, vì sao? (2–3 câu)</li>
+<li><strong>Nộp:</strong> Link app Gemini Canvas + câu so sánh.</li>
+<li><strong>Điểm nhấn chấm:</strong> app chạy được, đủ chức năng (25) · nội dung kế hoạch cụ thể, đo được (30) · đã chạy thử và có so sánh (20) · gắn với công việc thật (15) · link mở được (10).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page ex"><div class="pk">Bài tập 3.4 · App &quot;Kế hoạch áp dụng AI 30 ngày&quot;: vibe code và so sánh 3 công cụ</div><h2>PHẦN 3 – PRO MAX (Claude Pro)</h2><div class="pb"><div class="lv lv2">Pro Max</div><p class="fbtn"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdP8vBPzfgiFP_UN6VOugb8ozpMEZiugk65Xm0re7vcx9R-oQ/viewform">LINK LÀM BÀI TẬP 3.4 →</a> <span class="note">https://docs.google.com/forms/d/e/1FAIpQLSdP8vBPzfgiFP_UN6VOugb8ozpMEZiugk65Xm0re7vcx9R-oQ/viewform</span></p><ul>
+<li><strong>Đề:</strong> Tạo <strong>cùng app</strong> bằng Claude (Artifact), publish, nộp link và <strong>bảng so sánh 3 app</strong> (Lovable – Gemini – Claude). Làm thêm (chọn 1, không bắt buộc): (a) đưa app lên GitHub Pages có thẻ noindex; (b) app "Cảnh báo doanh số điểm bán" từ dữ liệu Bài 2.2; (c) nhờ Claude viết Apps Script tạo tự động 1 Google Form khảo sát điểm bán.</li>
+<li><strong>Prompt mẫu để gửi cho Claude:</strong></li>
+</ul>
+<pre><code>[BỐI CẢNH] Kế hoạch áp dụng AI 30 ngày của tôi: [dán kế hoạch]. Tôi đã có 2 phiên bản app làm bằng Lovable và Gemini Canvas.
+[ĐÓNG VAI] Hãy đóng vai tổ chuyên gia gồm chuyên gia năng suất, nhà thiết kế giao diện, lập trình viên web và chuyên gia đánh giá sản phẩm; cho tôi biết tổ gồm những ai.
+[YÊU CẦU] Tạo app &quot;Kế hoạch áp dụng AI 30 ngày của [Tên]&quot; dạng Artifact với đủ chức năng: lịch 30 ngày, ô hoàn thành, tiến độ %, số phút tiết kiệm, biểu đồ theo tuần, nhắc việc hôm nay, nút in. Sau đó lập bảng so sánh 3 app theo 5 tiêu chí (thẩm mỹ, chức năng, dễ dùng, tốc độ tạo, khả năng chỉnh sửa), chấm mỗi tiêu chí thang 10. Tự kiểm tra sau mỗi bước; hỏi tôi nếu thiếu thông tin.
+[KẾT QUẢ] App tiếng Việt chạy tốt trên điện thoại + bảng so sánh 3 app + 1 câu kết luận nên dùng công cụ nào cho việc gì.
+</code></pre>
+<ul>
+<li><strong>Nộp:</strong> Link app Claude + bảng so sánh (dán vào ô trả lời) + link sản phẩm làm thêm (nếu có).</li>
+</ul><p class="note">Bấm <b>Sao chép</b> ở góc khung prompt để copy, điền phần trong ngoặc vuông [ ] rồi gửi.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page relax"><div class="relaxin"><div class="band4"><i></i><i></i><i></i><i></i></div><div class="rk">Sau Bài 3.4 · Tiết 4</div><h2>GIẢI LAO</h2><ul class="rl"><li>Phiên giải lao được bố trí cuối mỗi tiết học (mỗi bài) sau khi nộp bài tập.</li><li>Thời gian giải lao tiêu chuẩn là <b>5 phút</b>.</li><li>Học viên làm bài và nộp bài sớm thì có thể nghỉ giải lao sớm hơn.</li></ul><p class="rn">Tiếp theo: Tổng kết buổi học</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section><section class="page "><div class="pk">Buổi 3</div><h2>Tổng kết buổi học</h2><div class="pb"><p><strong>Kiểm tra trước khi về:</strong></p>
+<ul>
+<li>Đã nộp đủ 4 bài của buổi 3 (Bài 3.1 – 3.4) trên Google Form.</li>
+<li>Link nộp bài mở được ở chế độ "Bất kỳ ai có đường liên kết".</li>
+<li>Lưu lại các prompt, Master Prompt, trợ lý AI đã làm để dùng tiếp.</li>
+</ul>
+<p><strong>Phiếu điểm:</strong> Giảng viên chấm và gửi phiếu điểm cá nhân theo từng bài, phiếu điểm cuối buổi; phiếu điểm cuối khóa gửi sau buổi 3.</p>
+<p><strong>Câu hỏi thắc mắc:</strong> ghi vào câu hỏi cuối Form hoặc hỏi trợ giảng tại lớp. Giải đáp kỹ thuật đầu buổi kế tiếp.</p></div><div class="pf"><div class="band4 fb"><i></i><i></i><i></i><i></i></div><span>Khóa đào tạo AI Vietlott 2026 · Lớp Các khối nghiệp vụ</span><span class="pn"></span></div></section></div></main>
+<div id="play"><div id="stage"></div><div class="pc"><span id="pcn"></span><button id="pPrev" type="button">Trước</button><button id="pNext" type="button">Sau</button><button id="pExit" type="button">Thoát</button></div></div>
+<div id="toast"></div>
+<script>
+{
+const tabs=[...document.querySelectorAll('.tab')],links=[...document.querySelectorAll('nav a')];
+let cur=0;
+function show(i){cur=i;tabs.forEach((t,k)=>t.classList.toggle('on',k===i));links.forEach((a,k)=>a.classList.toggle('on',k===i));
+ const ps=tabs[i].querySelectorAll('.page');ps.forEach((p,k)=>{const n=p.querySelector('.pn');if(n)n.textContent='Trang '+(k+1)+'/'+ps.length});}
+function fromHash(){const h=location.hash.slice(1);let i=tabs.findIndex(t=>t.dataset.name===h);const el=i<0&&h?document.getElementById(h):null;if(el){i=tabs.indexOf(el.closest('.tab'))}show(i<0?0:i);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),30);else window.scrollTo(0,0);if(play.classList.contains('on')&&el){plist=[...tabs[cur].querySelectorAll('.page')];pi=Math.max(0,plist.indexOf(el));render()}}
+window.addEventListener('hashchange',fromHash);
+const meas=document.createElement('div');meas.id='measure';document.body.appendChild(meas);
+function fitAll(){const all=[...document.querySelectorAll('main .page')];all.forEach(p=>{const c=p.cloneNode(true);meas.innerHTML='';meas.appendChild(c);const pb=c.querySelector('.pb');if(!pb){return}
+ let fs=1.3;c.style.setProperty('--fs',fs);const ch=()=>[...pb.children].reduce((m,e)=>Math.max(m,e.offsetTop+e.offsetHeight),0)-pb.offsetTop;
+ while(fs>0.55&&(ch()>pb.clientHeight*0.88||pb.scrollWidth>pb.clientWidth+1)){fs=Math.round((fs-0.03)*100)/100;c.style.setProperty('--fs',fs)}
+ p.style.setProperty('--fs',fs);p.dataset.fs=fs});meas.innerHTML='';document.documentElement.dataset.fitted='1'}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitAll);
+window.addEventListener('load',()=>setTimeout(fitAll,300));window.addEventListener('beforeprint',fitAll);
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',5000)}
+document.querySelectorAll('.pb pre').forEach(pre=>{const b=document.createElement('button');b.type='button';b.textContent='Sao chép';
+ b.addEventListener('click',()=>{const txt=pre.querySelector('code')?pre.querySelector('code').innerText:pre.innerText;
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='Đã chép';setTimeout(()=>b.textContent='Sao chép',1500)}).catch(()=>toast('Trình duyệt chặn sao chép tự động: hãy bôi đen đoạn prompt và bấm Ctrl+C.'))});pre.appendChild(b)});
+document.getElementById('bPrint').addEventListener('click',()=>{toast('In phần "'+links[cur].textContent+'": khổ A4 ngang, lề Không (None), bật In nền (Background graphics). Nếu hộp thoại in không hiện, bấm Ctrl+P.');try{window.print()}catch(e){}});
+const play=document.getElementById('play'),stage=document.getElementById('stage'),pcn=document.getElementById('pcn');let pi=0,plist=[];
+function fit(){const p=stage.firstElementChild;if(!p)return;p.style.transform='none';const s=Math.min(stage.clientWidth/p.offsetWidth,stage.clientHeight/p.offsetHeight)*0.96;p.style.transform='scale('+s+')'}
+function render(){stage.innerHTML='';const c=plist[pi].cloneNode(true);c.querySelectorAll('pre button').forEach(b=>b.remove());stage.appendChild(c);pcn.textContent=(pi+1)+' / '+plist.length;fit()}
+function go(d){pi=Math.max(0,Math.min(plist.length-1,pi+d));render()}
+function openPlay(){plist=[...tabs[cur].querySelectorAll('.page')];const y=window.scrollY;pi=Math.max(0,plist.findIndex(p=>p.offsetTop+p.offsetHeight>y+100));play.classList.add('on');render();
+ if(play.requestFullscreen)play.requestFullscreen().catch(()=>{})}
+function closePlay(){play.classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.getElementById('bPlay').addEventListener('click',openPlay);
+document.getElementById('pPrev').addEventListener('click',()=>go(-1));document.getElementById('pNext').addEventListener('click',()=>go(1));document.getElementById('pExit').addEventListener('click',closePlay);
+stage.addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>window.innerWidth/2?1:-1)});
+document.addEventListener('keydown',e=>{if(!play.classList.contains('on'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}else if(e.key==='Escape')closePlay()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&play.classList.contains('on'))setTimeout(fit,50)});
+new ResizeObserver(()=>{if(play.classList.contains('on'))fit()}).observe(stage);
+fromHash();
+}
+</script>
+</body>
+</html>
